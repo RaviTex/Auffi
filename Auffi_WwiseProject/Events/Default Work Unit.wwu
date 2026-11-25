@@ -25,7 +25,7 @@
 								<Action Name="" ID="{A40B3C41-69C5-44E8-94CB-07BA7F38A893}" ShortID="553620485">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Picture_Indicator" ID="{48A22EAA-ABC3-4E43-BA3D-39B40FD8031E}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+											<ObjectRef Name="PullingOutCamera" ID="{C9D1858D-C6E8-4F6D-9C89-BD8FDB2A3B3D}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -51,6 +51,17 @@
 									<ReferenceList>
 										<Reference Name="Target">
 											<ObjectRef Name="Grass Loop Short by Yuval Id-189640 S00" ID="{8CBDDBA6-49CA-43BC-B2DA-BB39EA4CCA35}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_PhotoCollected" ID="{264BB632-7629-4413-8FE2-16007EADAFA2}">
+							<ChildrenList>
+								<Action Name="" ID="{CB3CFCEF-07B3-467A-9F33-D29B81B45048}" ShortID="745559771">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Camera_Sparkle" ID="{61954BA2-FA80-4426-A644-BAA811C92360}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
