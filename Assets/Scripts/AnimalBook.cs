@@ -10,6 +10,8 @@ public class AnimalBook : MonoBehaviour
         public AnimalDefinition definition;
         [Tooltip("GameObject shown in the book once this animal has been photographed.")]
         public GameObject entryObject;
+        [Tooltip("GameObject shown while this animal is still missing (before it has been photographed).")]
+        public GameObject missingObject;
     }
 
     public event Action<AnimalDefinition> AnimalUnlocked;
@@ -35,11 +37,13 @@ public class AnimalBook : MonoBehaviour
         // The panel may start inactive, so unlocks can happen before this runs.
         foreach (BookEntry entry in entries)
         {
-            if (entry.entryObject == null)
-                continue;
-
             bool unlocked = entry.definition != null && _unlocked.Contains(entry.definition.AnimalId);
-            entry.entryObject.SetActive(unlocked);
+
+            if (entry.entryObject != null)
+                entry.entryObject.SetActive(unlocked);
+
+            if (entry.missingObject != null)
+                entry.missingObject.SetActive(!unlocked);
         }
     }
 
@@ -72,6 +76,9 @@ public class AnimalBook : MonoBehaviour
 
             if (entry.entryObject != null)
                 entry.entryObject.SetActive(true);
+
+            if (entry.missingObject != null)
+                entry.missingObject.SetActive(false);
 
             if (firstUnlock)
                 AnimalUnlocked?.Invoke(definition);
