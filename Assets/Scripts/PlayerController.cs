@@ -49,6 +49,13 @@ public class PlayerController : MonoBehaviour
 
     [Header("Animation")] 
     [SerializeField] private Animator animator;
+    [Tooltip("Animator state played while the camera is taken out and held.")]
+    [SerializeField] private string cameraOutStateName = "TakePicture";
+    [Tooltip("Animator state played while the camera is put back.")]
+    [SerializeField] private string cameraPutBackStateName = "PutCameraBack";
+    [Tooltip("Normalized time in the camera out state at which the take out animation has finished.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float cameraOutNormalizedTime = 0.64f;
 
     [Header("Audio")] [SerializeField] private AK.Wwise.Event playPlayerCanTakePhoto;
     [SerializeField] private AK.Wwise.Event playPlayerHasTakenPhoto;
@@ -115,34 +122,41 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (UIManager.Instance != null && UIManager.Instance.IsBlockingGameplay)
+        if (IsMovementBlocked())
         {
-            _input = Vector2.zero;
-            _rb.linearVelocity = Vector3.zero;
-            _rb.angularVelocity = Vector3.zero;
-            if (_isWalking)
-            {
-                stopPlayerWalking?.Post(gameObject);
-                _isWalking = false;
-            }
-
+            FreezeMovement();
             UpdateAnimator();
             return;
         }
 
         _input = moveAction.action.ReadValue<Vector2>();
-        UpdateFocusedInteractable();
+
+        // Dialogue can leave movement enabled, but the player must not focus or
+        // interact with anything in the world until the dialogue is closed.
+        if (UIManager.Instance != null && UIManager.Instance.IsBlockingGameplay)
+        {
+            SetFocusedInteractable(null);
+            UpdateOutlineTarget(false, null);
+        }
+        else
+        {
+            UpdateFocusedInteractable();
+        }
     }
 
     private void LateUpdate()
     {
         if (HandleUiInput())
+        {
+            UpdateAnimator();
             return;
+        }
 
         Animal animal = _visibleAnimal;
-        bool canTakePhoto = CanTakePhoto(animal);
+        bool isPhotoTarget = IsPhotoTarget(animal);
+        bool canTakePhoto = isPhotoTarget && IsCameraOut();
 
-        UpdateOutlineTarget(canTakePhoto, animal);
+        UpdateOutlineTarget(isPhotoTarget, animal);
 
         if (interactionAction.action.WasPressedThisFrame())
         {
@@ -157,13 +171,71 @@ public class PlayerController : MonoBehaviour
         UpdateAnimator();
     }
 
+    // The camera animation owns the player: movement is frozen until the take out pose is reached
+    // and while the camera is being put back after a photo. Dialogues only block movement when
+    // the UI manager says so, which leaves normal walking enabled during tutorial calls.
+    private bool IsMovementBlocked()
+    {
+        return UIManager.Instance != null && UIManager.Instance.IsPlayerMovementBlocked ||
+               IsCameraAnimationPlaying();
+    }
+
+    private bool IsCameraAnimationPlaying()
+    {
+        if (animator == null)
+            return false;
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+
+        if (state.IsName(cameraOutStateName))
+            return inventory.CurrentItem != ItemType.Camera ||
+                   state.normalizedTime < cameraOutNormalizedTime;
+
+        if (state.IsName(cameraPutBackStateName))
+            return true;
+
+        if (animator.IsInTransition(0))
+        {
+            AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(0);
+            return next.IsName(cameraOutStateName) || next.IsName(cameraPutBackStateName);
+        }
+
+        return false;
+    }
+
+    // True once the take out animation has fully raised the camera. Photos are only allowed after that.
+    private bool IsCameraOut()
+    {
+        if (inventory.CurrentItem != ItemType.Camera)
+            return false;
+
+        if (animator == null)
+            return true;
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        return state.IsName(cameraOutStateName) && state.normalizedTime >= cameraOutNormalizedTime;
+    }
+
+    private void FreezeMovement()
+    {
+        _input = Vector2.zero;
+        _rb.linearVelocity = Vector3.zero;
+        _rb.angularVelocity = Vector3.zero;
+
+        if (_isWalking)
+        {
+            stopPlayerWalking?.Post(gameObject);
+            _isWalking = false;
+        }
+    }
+
     private void OnVisibleAnimalChanged(Animal animal)
     {
         _visibleAnimal = animal;
         RefreshCameraItem();
     }
 
-    private bool CanTakePhoto(Animal animal)
+    private bool IsPhotoTarget(Animal animal)
     {
         return animal != null && !animal.HasBeenPhotographed && !inventory.IsHoldingItem;
     }
@@ -171,7 +243,7 @@ public class PlayerController : MonoBehaviour
     // Keeps the camera indicator in sync with the sampler instead of polling it every frame.
     private void RefreshCameraItem()
     {
-        if (CanTakePhoto(_visibleAnimal))
+        if (IsPhotoTarget(_visibleAnimal))
         {
             if (inventory.CurrentItem == ItemType.None)
             {
@@ -244,10 +316,9 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (UIManager.Instance != null && UIManager.Instance.IsBlockingGameplay)
+        if (IsMovementBlocked())
         {
-            _rb.linearVelocity = Vector3.zero;
-            _rb.angularVelocity = Vector3.zero;
+            FreezeMovement();
             return;
         }
 
@@ -353,7 +424,7 @@ public class PlayerController : MonoBehaviour
 
         Vector3 direction;
 
-        if (CanTakePhoto(_visibleAnimal))
+        if (IsPhotoTarget(_visibleAnimal))
             direction = _visibility.VisibleAnimalCenter - transform.position;
         else if (_focusedInteractable != null)
             direction = _focusedInteractable.FocusPosition - transform.position;

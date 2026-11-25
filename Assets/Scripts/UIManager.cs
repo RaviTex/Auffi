@@ -30,12 +30,15 @@ public class UIManager : MonoBehaviour
 
     private Mode _mode;
     private bool _albumPromptActive;
+    private bool _dialogueBlocksMovement;
     private bool _hasSavedGameplayState;
     private float _savedTimeScale;
     private bool _savedCursorVisible;
     private CursorLockMode _savedCursorLock;
 
     public bool IsBlockingGameplay => _mode != Mode.None;
+    public bool IsPlayerMovementBlocked =>
+        _mode == Mode.Dialogue ? _dialogueBlocksMovement : _mode != Mode.None;
     public bool IsSignOpen => _mode == Mode.Sign;
     public bool IsBookOpen => _mode == Mode.Book;
     public bool IsDialogueOpen => _mode == Mode.Dialogue;
@@ -115,11 +118,14 @@ public class UIManager : MonoBehaviour
             OpenBook();
     }
 
-    public void ShowDialogue(DialogueSequence sequence)
+    // allowMovement keeps the player walking during a dialogue while all other input
+    // (interactions, photos, opening the book) stays blocked.
+    public void ShowDialogue(DialogueSequence sequence, bool allowMovement = false)
     {
         if (_mode != Mode.None || dialogue == null)
             return;
 
+        _dialogueBlocksMovement = !allowMovement;
         dialogue.Show(sequence);
 
         if (dialogue.IsOpen)
@@ -286,7 +292,10 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        FreezeGameplay();
+        // A dialogue can stay open without freezing the player. The cursor and the
+        // time scale are only saved and changed when movement really needs to stop.
+        if (mode != Mode.Dialogue || _dialogueBlocksMovement)
+            FreezeGameplay();
 
         if (mode == Mode.GameOver)
             Time.timeScale = 0f;

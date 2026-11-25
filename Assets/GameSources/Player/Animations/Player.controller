@@ -445,22 +445,22 @@ AnimatorStateMachine:
     m_Position: {x: 310, y: 160, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -308763668121897592}
-    m_Position: {x: 60, y: 310, z: 0}
+    m_Position: {x: -50, y: 290, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3654200609818946132}
     m_Position: {x: 610, y: 310, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4297166009706467886}
-    m_Position: {x: 310, y: -60, z: 0}
+    m_Position: {x: 300, y: 50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2546674636904468606}
-    m_Position: {x: 340, y: -190, z: 0}
+    m_Position: {x: 350, y: -290, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3626068587515930932}
-    m_Position: {x: 790, y: -170, z: 0}
+    m_Position: {x: 830, y: -170, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -2460902299089117152}
-    m_Position: {x: 900, y: -40, z: 0}
+    m_Position: {x: 710, y: 50, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -551,6 +551,12 @@ AnimatorController:
     m_Controller: {fileID: 9100000}
   - m_Name: IsCameraOut
     m_Type: 4
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: Blend
+    m_Type: 1
     m_DefaultFloat: 0
     m_DefaultInt: 0
     m_DefaultBool: 0
