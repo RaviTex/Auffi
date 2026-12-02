@@ -101,10 +101,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a55c6db75a0c24e459d91cd79ea9bb6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindManager
-  windDirection: {x: 1, y: 0, z: 0.35}
-  strength: 1
-  bendAmount: 0.45
-  bendHeight: 2.5
+  windDirection: 270
+  windStrength: 1
+  windRange: 45
+  windSwaySpeed: 1.2
+  bendAmount: 1
   swayFrequency: 1.1
   gustStrength: 0.5
   gustFrequency: 0.15

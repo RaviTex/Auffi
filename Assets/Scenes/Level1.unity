@@ -2157,7 +2157,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialDirector
   player: {fileID: 1816133209}
   visibility: {fileID: 2105485225}
-  book: {fileID: 2117588134}
   progression: {fileID: 974990440}
   startingCow: {fileID: 15100345}
   hiddenCow: {fileID: 8222025}

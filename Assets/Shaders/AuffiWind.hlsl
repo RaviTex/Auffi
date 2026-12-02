@@ -5,6 +5,7 @@
 // wind-aware material reacts to the same direction and strength.
 float4 _AuffiWindDirection;
 float _AuffiWindStrength;
+float _AuffiWindRange;
 float _AuffiWindBend;
 float _AuffiWindFrequency;
 float _AuffiWindGustStrength;
@@ -32,7 +33,17 @@ float3 AuffiWindOffsetWS(float3 positionWS, float3 originWS)
         (0.5 + 0.5 * sin(_Time.y * _AuffiWindGustFrequency + phase * 0.37));
 
     float amount = _AuffiWindStrength * _AuffiWindBend * _WindAmount * gust * bend * sway;
-    return float3(windDirection.x, 0.0, windDirection.y) * amount;
+
+    // The configured wind range adds a sideways component so plants visibly
+    // sweep left/right across the wind direction as well as along it.
+    float rangeFactor = sin(radians(_AuffiWindRange * 0.5));
+    float lateralSway = sin(time * 0.73 + phase * 1.3);
+    float lateralAmount = amount * lateralSway * rangeFactor;
+    float2 sideDirection = float2(-windDirection.y, windDirection.x);
+
+    float3 offset = float3(windDirection.x, 0.0, windDirection.y) * amount;
+    offset += float3(sideDirection.x, 0.0, sideDirection.y) * lateralAmount;
+    return offset;
 }
 
 void AuffiApplyWindOS(inout float3 positionOS)
