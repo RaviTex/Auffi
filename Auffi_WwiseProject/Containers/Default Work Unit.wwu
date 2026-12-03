@@ -209,7 +209,7 @@
 									<ChildrenList>
 										<SourcePlugin Name="Silence" ID="{20005BFE-A99F-456D-ACB2-006B0DA6ACF8}" ShortID="910203671" PluginName="Wwise Silence" CompanyID="0" PluginID="101">
 											<PropertyList>
-												<Property Name="Length" Type="Real32" Value="0.7"/>
+												<Property Name="Length" Type="Real32" Value="0.6"/>
 											</PropertyList>
 											<Language>SFX</Language>
 										</SourcePlugin>
@@ -219,6 +219,13 @@
 									</ActiveSourceList>
 								</Sound>
 								<Sound Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" ShortID="690592895">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>6</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
