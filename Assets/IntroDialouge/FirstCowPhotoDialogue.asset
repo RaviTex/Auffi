@@ -15,4 +15,4 @@ MonoBehaviour:
   speakerName: Ranger
   portrait: {fileID: 2800000, guid: 3c1563d894eeac44bb771808cdf4abb4, type: 3}
   lines:
-  - Press LMB to take a photo.
+  - Hold LMB to photograph the highlighted cow.

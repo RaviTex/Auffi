@@ -101,6 +101,23 @@ public class AnimalVisibilitySampler : MonoBehaviour
         return animal != null;
     }
 
+    public bool IsInRange(Animal animal)
+    {
+        int count = OverlapAnimalsInRange();
+        for (int i = 0; i < count; i++)
+        {
+            if (_animalsInRange[i].GetComponentInParent<Animal>() == animal)
+                return true;
+        }
+
+        return false;
+    }
+
+    private int OverlapAnimalsInRange()
+    {
+        return Physics.OverlapSphereNonAlloc(transform.position, detectionDistance, _animalsInRange, _animalMask);
+    }
+
     private void Start()
     {
         _camera = Camera.main;
@@ -176,9 +193,7 @@ public class AnimalVisibilitySampler : MonoBehaviour
         if (_visibilityCamera == null)
             return false;
 
-        int count = Physics.OverlapSphereNonAlloc(transform.position, detectionDistance, _animalsInRange,
-            _animalMask);
-        GatherCandidates(count);
+        GatherCandidates(OverlapAnimalsInRange());
 
         GeometryUtility.CalculateFrustumPlanes(_camera, _frustumPlanes);
 

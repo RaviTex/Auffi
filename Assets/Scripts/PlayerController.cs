@@ -11,6 +11,13 @@ public class PlayerController : MonoBehaviour
         Accelerate
     }
 
+    private enum PhotoPhase
+    {
+        None,
+        Aiming,
+        Stowing
+    }
+
     [Header("General")] [SerializeField] private GameManager gameManager;
     [SerializeField] private AnimalBook book;
     [SerializeField] private CameraController cameraController;
@@ -53,13 +60,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private string cameraOutStateName = "TakePicture";
     [Tooltip("Animator state played while the camera is put back.")]
     [SerializeField] private string cameraPutBackStateName = "PutCameraBack";
-    [Tooltip("Normalized time in the camera out state at which the take out animation has finished.")]
-    [Range(0f, 1f)]
-    [SerializeField] private float cameraOutNormalizedTime = 0.64f;
     [Tooltip("Animator state played while the camera is out and the player stands still.")]
     [SerializeField] private string cameraOutIdleStateName = "CameraOutIdle";
-    [Tooltip("Animator state played while the camera is out and the player walks.")]
-    [SerializeField] private string cameraWalkStateName = "WalkWithCamera_Strafing";
 
     [Header("Audio")] [SerializeField] private AK.Wwise.Event playPlayerCanTakePhoto;
     [SerializeField] private AK.Wwise.Event playPlayerHasTakenPhoto;
@@ -77,6 +79,8 @@ public class PlayerController : MonoBehaviour
     
     private const int MaxInteractablesDetected = 8;
     private const string CameraOutTimeParameter = "CameraOutTime";
+    private const string CameraStowWalkParameter = "CameraStowWalk";
+    private const float CameraStowWalkBlendSpeed = 12f;
 
     private Rigidbody _rb;
     private CapsuleCollider _capsule;
@@ -88,7 +92,12 @@ public class PlayerController : MonoBehaviour
     private readonly RaycastHit[] _groundHits = new RaycastHit[4];
 
     private Interactable _focusedInteractable;
-    private Animal _visibleAnimal;
+    private Animal _highlightedAnimal;
+    private Animal _photoTarget;
+    private PhotoPhase _photoPhase;
+    private PhotoProgressRing _photoRing;
+    private RigidbodyConstraints _constraintsBeforePhoto;
+    private bool _showCompletedRing;
     private Vector2 _input;
     private Vector3 _forward;
     private Vector3 _right;
@@ -107,15 +116,12 @@ public class PlayerController : MonoBehaviour
         inventory = GetComponent<PlayerInventory>();
         _outline = GetComponent<InteractableOutline>();
 
-        if (_visibility != null)
-            _visibility.VisibleAnimalChanged += OnVisibleAnimalChanged;
-
         if (cameraController == null)
             cameraController = FindFirstObjectByType<CameraController>();
 
         // The camera-out idle state uses this parameter as its normalized motion time,
         // which keeps the final take-picture pose instead of replaying the animation.
-        if (animator != null)
+        if (animator != null && animator.runtimeAnimatorController != null)
             animator.SetFloat(CameraOutTimeParameter, 1f);
 
         float baseYaw = cameraController != null ? cameraController.BaseYaw : -45f;
@@ -124,10 +130,15 @@ public class PlayerController : MonoBehaviour
         _right = yawRotation * Vector3.right;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        if (_visibility != null)
-            _visibility.VisibleAnimalChanged -= OnVisibleAnimalChanged;
+        if (_photoPhase != PhotoPhase.None)
+            EndPhotoSequence();
+        else if (_photoRing != null)
+            _photoRing.Hide();
+
+        if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+            animator.SetFloat(CameraStowWalkParameter, 0f);
     }
 
     private void Update()
@@ -135,7 +146,6 @@ public class PlayerController : MonoBehaviour
         if (IsMovementBlocked())
         {
             FreezeMovement();
-            UpdateAnimator();
             return;
         }
 
@@ -144,101 +154,151 @@ public class PlayerController : MonoBehaviour
         // Dialogue can leave movement enabled, but the player must not focus or
         // interact with anything in the world until the dialogue is closed.
         if (UIManager.Instance != null && UIManager.Instance.IsBlockingGameplay)
-        {
             SetFocusedInteractable(null);
-            UpdateOutlineTarget(false, null);
-        }
         else
-        {
             UpdateFocusedInteractable();
-        }
     }
 
     private void LateUpdate()
     {
-        if (HandleUiInput())
+        bool uiHandled = HandleUiInput();
+        Animal candidate = uiHandled ? null : GetPhotoTarget();
+        InputAction interact = interactionAction.action;
+
+        if (_photoPhase != PhotoPhase.None)
         {
-            UpdateAnimator();
-            return;
+            UpdatePhotoSequence(interact, candidate, uiHandled);
         }
-
-        Animal animal = _visibleAnimal;
-        bool isPhotoTarget = IsPhotoTarget(animal);
-        bool canTakePhoto = isPhotoTarget && IsCameraOut();
-
-        UpdateOutlineTarget(isPhotoTarget, animal);
-
-        if (interactionAction.action.WasPressedThisFrame())
+        else if (!uiHandled && interact.WasPressedThisFrame())
         {
-            if (canTakePhoto)
-                TakePhoto(animal);
-            else if (_focusedInteractable != null && _focusedInteractable.IsInteractionAvailable)
-            {
+            if (candidate != null && interact.IsPressed())
+                BeginPhotoSequence(candidate);
+            else if (candidate == null && _focusedInteractable != null && _focusedInteractable.IsInteractionAvailable)
                 _focusedInteractable.Interact(this);
-            }
         }
-        
+
+        _highlightedAnimal = _photoPhase == PhotoPhase.Stowing ? null : candidate;
+        if (_highlightedAnimal != null)
+            _outline?.SetTarget(_highlightedAnimal);
+        else
+            _outline?.SetTarget(uiHandled || _photoPhase != PhotoPhase.None ? null : _focusedInteractable);
+
         UpdateAnimator();
     }
 
-    // The camera animation owns the player: movement is frozen until the take out pose is reached
-    // and while the camera is being put back after a photo. Dialogues only block movement when
-    // the UI manager says so, which leaves normal walking enabled during tutorial calls.
     private bool IsMovementBlocked()
     {
-        return UIManager.Instance != null && UIManager.Instance.IsPlayerMovementBlocked ||
-               IsCameraAnimationPlaying();
+        return _photoPhase == PhotoPhase.Aiming ||
+               UIManager.Instance != null && UIManager.Instance.IsPlayerMovementBlocked;
     }
 
-    private bool IsCameraAnimationPlaying()
+    private Animal GetPhotoTarget()
     {
-        if (animator == null)
-            return false;
+        if (inventory.IsHoldingItem || _visibility == null || !_visibility.isActiveAndEnabled)
+            return null;
 
-        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-
-        if (state.IsName(cameraOutStateName))
-            return inventory.CurrentItem != ItemType.Camera ||
-                   state.normalizedTime < cameraOutNormalizedTime;
-
-        if (state.IsName(cameraPutBackStateName))
-            return true;
-
-        if (animator.IsInTransition(0))
-        {
-            AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(0);
-            return next.IsName(cameraOutStateName) || next.IsName(cameraPutBackStateName);
-        }
-
-        return false;
+        Animal animal = _visibility.VisibleAnimal;
+        return animal != null && animal.isActiveAndEnabled && !animal.HasBeenPhotographed &&
+               _visibility.IsInRange(animal) ? animal : null;
     }
 
-    // True once the take out animation has fully raised the camera. Photos are only allowed after that.
-    private bool IsCameraOut()
+    private void BeginPhotoSequence(Animal animal)
     {
-        if (inventory.CurrentItem != ItemType.Camera)
-            return false;
+        if (_photoRing != null && !_photoRing.IsEmpty)
+            return;
 
-        if (animator == null)
-            return true;
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
+            return;
 
-        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        _photoTarget = animal;
+        _photoPhase = PhotoPhase.Aiming;
+        SetFocusedInteractable(null);
+        FreezeMovement();
 
-        if (state.IsName(cameraOutStateName))
-            return state.normalizedTime >= cameraOutNormalizedTime;
+        Vector3 direction = _visibility.VisibleAnimalCenter - _rb.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.0001f)
+            _rb.rotation = Quaternion.LookRotation(direction, Vector3.up);
 
-        // Walking and idling with the camera out both use states that already hold the
-        // raised camera pose, so photos stay available there too.
-        if (state.IsName(cameraOutIdleStateName) || state.IsName(cameraWalkStateName))
-            return true;
+        _constraintsBeforePhoto = _rb.constraints;
+        _rb.constraints = RigidbodyConstraints.FreezeAll;
 
-        if (animator.IsInTransition(0))
+        inventory.SetItem(ItemType.Camera);
+        playPlayerCanTakePhoto?.Post(gameObject);
+        if (_photoRing == null)
+            _photoRing = PhotoProgressRing.Create(transform, _capsule.center.y + _capsule.height * 0.5f);
+        _photoRing.Show(0f, false);
+    }
+
+    private void UpdatePhotoSequence(InputAction interact, Animal candidate, bool uiHandled)
+    {
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
         {
-            AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(0);
-            return next.IsName(cameraOutIdleStateName) || next.IsName(cameraWalkStateName);
+            EndPhotoSequence();
+            return;
         }
 
-        return false;
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        bool raisingCamera = state.IsName(cameraOutStateName);
+        bool cameraRaised = state.IsName(cameraOutIdleStateName);
+        bool released = !interact.IsPressed() || interact.WasReleasedThisFrame();
+
+        if (_photoPhase == PhotoPhase.Aiming)
+        {
+            if (_photoTarget == null || candidate != _photoTarget || released)
+            {
+                StowCamera(false);
+                _photoRing.Drain();
+                return;
+            }
+
+            if (cameraRaised || raisingCamera && state.normalizedTime >= 1f)
+            {
+                Animal animal = _photoTarget;
+                StowCamera(true);
+                _photoRing.Show(1f, true);
+                TakePhoto(animal);
+            }
+            else if (raisingCamera)
+            {
+                _photoRing.Show(state.normalizedTime, false);
+            }
+
+            return;
+        }
+
+        if (_showCompletedRing && (released || uiHandled))
+        {
+            _showCompletedRing = false;
+            _photoRing.Drain();
+        }
+
+        if (!raisingCamera && !cameraRaised && !state.IsName(cameraPutBackStateName))
+            EndPhotoSequence(hideRing: _showCompletedRing);
+    }
+
+    private void StowCamera(bool showCompletedRing)
+    {
+        _rb.constraints = _constraintsBeforePhoto;
+        _photoPhase = PhotoPhase.Stowing;
+        _showCompletedRing = showCompletedRing;
+        _photoTarget = null;
+        if (inventory.CurrentItem == ItemType.Camera)
+            inventory.SetItem(ItemType.None);
+    }
+
+    private void EndPhotoSequence(bool hideRing = true)
+    {
+        if (_photoPhase == PhotoPhase.Aiming)
+            _rb.constraints = _constraintsBeforePhoto;
+        _photoPhase = PhotoPhase.None;
+        _photoTarget = null;
+        if (hideRing && _photoRing != null)
+            _photoRing.Hide();
+        if (inventory.CurrentItem == ItemType.Camera)
+            inventory.SetItem(ItemType.None);
+        if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+            animator.SetBool("IsCameraOut", false);
     }
 
     private void FreezeMovement()
@@ -247,39 +307,7 @@ public class PlayerController : MonoBehaviour
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
 
-        if (_isWalking)
-        {
-            stopPlayerWalking?.Post(gameObject);
-            _isWalking = false;
-        }
-    }
-
-    private void OnVisibleAnimalChanged(Animal animal)
-    {
-        _visibleAnimal = animal;
-        RefreshCameraItem();
-    }
-
-    private bool IsPhotoTarget(Animal animal)
-    {
-        return animal != null && !animal.HasBeenPhotographed && !inventory.IsHoldingItem;
-    }
-
-    // Keeps the camera indicator in sync with the sampler instead of polling it every frame.
-    private void RefreshCameraItem()
-    {
-        if (IsPhotoTarget(_visibleAnimal))
-        {
-            if (inventory.CurrentItem == ItemType.None)
-            {
-                playPlayerCanTakePhoto?.Post(gameObject);
-                inventory.SetItem(ItemType.Camera);
-            }
-        }
-        else if (inventory.CurrentItem == ItemType.Camera)
-        {
-            inventory.SetItem(ItemType.None);
-        }
+        SetWalking(false);
     }
 
     private bool HandleUiInput()
@@ -348,6 +376,7 @@ public class PlayerController : MonoBehaviour
         }
 
         Vector3 velocity = GetDesiredHorizontalVelocity();
+        SetWalking(velocity != Vector3.zero);
 
         if (CheckGrounded(out Vector3 groundNormal))
         {
@@ -394,18 +423,19 @@ public class PlayerController : MonoBehaviour
                 velocity = Vector3.zero;
         }
 
-        if (velocity != Vector3.zero && !_isWalking)
-        {
-            _isWalking = true;
-            playPlayerWalking?.Post(gameObject);
-        }
-        else if (velocity == Vector3.zero && _isWalking)
-        {
-            _isWalking = false;
-            stopPlayerWalking?.Post(gameObject);
-        }
-
         return velocity;
+    }
+
+    private void SetWalking(bool walking)
+    {
+        if (_isWalking == walking)
+            return;
+
+        _isWalking = walking;
+        if (walking)
+            playPlayerWalking?.Post(gameObject);
+        else
+            stopPlayerWalking?.Post(gameObject);
     }
 
     private bool CheckGrounded(out Vector3 groundNormal)
@@ -449,7 +479,7 @@ public class PlayerController : MonoBehaviour
 
         Vector3 direction;
 
-        if (IsPhotoTarget(_visibleAnimal))
+        if (_highlightedAnimal != null)
             direction = _visibility.VisibleAnimalCenter - transform.position;
         else if (_focusedInteractable != null)
             direction = _focusedInteractable.FocusPosition - transform.position;
@@ -527,29 +557,26 @@ public class PlayerController : MonoBehaviour
             _focusedInteractable.OnFocus(this);
     }
 
-    private void UpdateOutlineTarget(bool canTakePhoto, Animal animal)
-    {
-        if (_outline == null)
-            return;
-
-        if (canTakePhoto)
-            _outline.SetTarget(animal);
-        else
-            _outline.SetTarget(_focusedInteractable);
-    }
-
     private void UpdateAnimator()
     {
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
+            return;
+
         animator.SetBool("IsWalking", _isWalking);
         animator.SetBool("IsHolding", inventory.IsHoldingItem);
-        animator.SetBool("IsCameraOut", inventory.CurrentItem == ItemType.Camera);
+        animator.SetBool("IsCameraOut", _photoPhase == PhotoPhase.Aiming);
+
+        float targetBlend = _photoPhase == PhotoPhase.Stowing && _isWalking ? 1f : 0f;
+        float blend = animator.GetFloat(CameraStowWalkParameter);
+        animator.SetFloat(CameraStowWalkParameter,
+            Mathf.MoveTowards(blend, targetBlend, Time.deltaTime * CameraStowWalkBlendSpeed));
     }
 
     public void SetItem(ItemType item)
     {
         inventory.SetItem(item);
-        _visibility.Paused = inventory.IsHoldingItem;
-        RefreshCameraItem();
+        if (_visibility != null)
+            _visibility.Paused = inventory.IsHoldingItem;
     }
 
     public void PlayItemPickupSound(ItemType item)
@@ -569,6 +596,5 @@ public class PlayerController : MonoBehaviour
         if (animal.Definition != null && book != null)
             book.Unlock(animal.Definition);
         playPlayerHasTakenPhoto?.Post(gameObject);
-        RefreshCameraItem();
     }
 }
