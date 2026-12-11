@@ -84997,7 +84997,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6793452716063839069}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 8fd7b38ed389e2f61ac98dfd93a1c50b, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -85364,7 +85364,7 @@ MonoBehaviour:
   gateOpened:
     idInternal: 0
     valueGuidInternal: 
-    WwiseObjectReference: {fileID: 0}
+    WwiseObjectReference: {fileID: 11400000, guid: 5b5e487e5a6b14229b0219fa58ed6f65, type: 2}
 --- !u!65 &8203671851354502007
 BoxCollider:
   m_ObjectHideFlags: 0
