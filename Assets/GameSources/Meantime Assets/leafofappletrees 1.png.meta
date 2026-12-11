@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ad22b9ee4b9013c4481e704264d7cf0f
+guid: abd8ecca6706f844799ff68efa36abda
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2230426038011309744
-    second: Autumn_Leaf_PNG_Clip_Art-2012_0
+      213: -5574716972833804278
+    second: leafofappletrees 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Autumn_Leaf_PNG_Clip_Art-2012_0
+      name: leafofappletrees 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 7090
-        height: 8000
+        width: 377
+        height: 595
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 051dd82f55feb01e0800000000000000
-      internalID: -2230426038011309744
+      spriteID: a0076e60370a2a2b0800000000000000
+      internalID: -5574716972833804278
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Autumn_Leaf_PNG_Clip_Art-2012_0: -2230426038011309744
+      leafofappletrees 1_0: -5574716972833804278
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
