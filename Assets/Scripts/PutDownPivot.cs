@@ -26,13 +26,13 @@ public class PutDownPivot : Interactable
     [Header("Accepted Feedback")]
     [Tooltip("Show feedback when an interaction succeeds.")]
     [SerializeField] private bool enableAcceptedFeedback = true;
-    [Tooltip("Sprite spawned above the pivot when an interaction succeeds.")]
+    [Tooltip("Sprite that pops out of this pivot when an interaction succeeds.")]
     [SerializeField] private Sprite acceptedFeedbackSprite;
 
     [Header("Failed Feedback")]
     [Tooltip("Show feedback when an interaction fails.")]
     [SerializeField] private bool enableFailedFeedback = true;
-    [Tooltip("Sprite spawned above the pivot when an interaction fails.")]
+    [Tooltip("Sprite that pops out of this pivot when an interaction fails.")]
     [SerializeField] private Sprite failedFeedbackSprite;
 
     [Header("Highlight Hint")]
@@ -42,15 +42,17 @@ public class PutDownPivot : Interactable
     [SerializeField] private Sprite highlightHintSprite;
 
     [Header("Feedback Motion")]
-    [Tooltip("World-space height above the pivot where feedback appears.")]
+    [Tooltip("World-space height the feedback pops up to and where the focus hint sits.")]
     [SerializeField] private float feedbackSpawnHeight = 2f;
     [SerializeField] private float feedbackRiseDistance = 1f;
     [SerializeField] private float feedbackDuration = 1.2f;
     [SerializeField] private float feedbackScale = 1f;
+    [SerializeField] private SpriteRenderer highlightRenderer;
+    [SerializeField] private SpriteRenderer feedbackRenderer;
 
     private ItemType _placedItem = ItemType.None;
     private bool _interactionUsed;
-    private GameObject _hintObject;
+    private Coroutine _feedbackAnimation;
 
     public event Action<ItemType> ItemPutDown;
 
@@ -81,6 +83,7 @@ public class PutDownPivot : Interactable
     private void OnDisable()
     {
         HideHint();
+        HideFeedback();
     }
 
     public override bool IsInteractionAvailable => !allowSingleInteraction || !_interactionUsed;
@@ -97,11 +100,11 @@ public class PutDownPivot : Interactable
             if (allowSingleInteraction)
                 _interactionUsed = true;
 
-            ShowFeedback(enableAcceptedFeedback, acceptedFeedbackSprite, "Accepted Feedback");
+            ShowFeedback(enableAcceptedFeedback, acceptedFeedbackSprite);
         }
         else
         {
-            ShowFeedback(enableFailedFeedback, failedFeedbackSprite, "Failed Feedback");
+            ShowFeedback(enableFailedFeedback, failedFeedbackSprite);
         }
     }
 
@@ -117,83 +120,85 @@ public class PutDownPivot : Interactable
 
     private void LateUpdate()
     {
-        if (_hintObject == null)
+        if (highlightRenderer == null || !highlightRenderer.gameObject.activeSelf)
             return;
 
         Camera cam = Camera.main;
         Quaternion rotation = cam != null ? cam.transform.rotation : Quaternion.identity;
         Vector3 anchor = transform.position + Vector3.up * feedbackSpawnHeight;
-        Vector3 pivotOffset = highlightHintSprite.bounds.center * feedbackScale;
-
-        _hintObject.transform.SetPositionAndRotation(anchor - rotation * pivotOffset, rotation);
+        SpriteEffectPose.Set(highlightRenderer, anchor, rotation, feedbackScale);
     }
 
-    private void ShowFeedback(bool enabled, Sprite sprite, string objectName)
+    private void ShowFeedback(bool enabled, Sprite sprite)
     {
-        if (!enabled || sprite == null)
+        if (!enabled || sprite == null || feedbackRenderer == null || !isActiveAndEnabled || feedbackDuration <= 0f)
             return;
 
-        StartCoroutine(PlayRiseAndFade(sprite, objectName));
+        HideFeedback();
+        feedbackRenderer.sprite = sprite;
+        feedbackRenderer.gameObject.SetActive(true);
+        _feedbackAnimation = StartCoroutine(PlayRiseAndFade(feedbackRenderer));
     }
 
-    private IEnumerator PlayRiseAndFade(Sprite sprite, string objectName)
+    private IEnumerator PlayRiseAndFade(SpriteRenderer renderer)
     {
         Camera cam = Camera.main;
-        GameObject feedback = CreateSpriteObject(sprite, objectName);
-        SpriteRenderer spriteRenderer = feedback.GetComponent<SpriteRenderer>();
-
-        Vector3 anchor = transform.position + Vector3.up * feedbackSpawnHeight;
-        Vector3 pivotOffset = sprite.bounds.center * feedbackScale;
         Quaternion rotation = cam != null ? cam.transform.rotation : Quaternion.identity;
+        float duration = feedbackDuration;
+        float popDuration = Mathf.Min(0.24f, duration * 0.4f);
 
         float elapsed = 0f;
-        while (elapsed < feedbackDuration)
+        while (elapsed < duration)
         {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / feedbackDuration);
+            float t = elapsed / duration;
+            float enter = Mathf.Clamp01(elapsed / popDuration);
+            float remaining = 1f - enter;
+            float pop = 1f - 2.7f * remaining * remaining * remaining + 1.7f * remaining * remaining;
+            float scale = feedbackScale * Mathf.LerpUnclamped(0.25f, 1f, pop);
+            float height = feedbackSpawnHeight * (1f - remaining * remaining) + feedbackRiseDistance * t;
 
             if (cam != null)
                 rotation = cam.transform.rotation;
 
-            feedback.transform.SetPositionAndRotation(
-                anchor + Vector3.up * (feedbackRiseDistance * t) - rotation * pivotOffset,
-                rotation);
+            Vector3 visualCenter = transform.position + Vector3.up * height;
+            SpriteEffectPose.Set(renderer, visualCenter, rotation, scale);
 
-            Color color = spriteRenderer.color;
-            color.a = 1f - t;
-            spriteRenderer.color = color;
+            Color color = renderer.color;
+            color.a = Mathf.SmoothStep(0f, 1f, enter) * Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.45f, 1f, t));
+            renderer.color = color;
 
             yield return null;
+            elapsed += Time.deltaTime;
         }
 
-        Destroy(feedback);
+        _feedbackAnimation = null;
+        HideFeedback();
+    }
+
+    private void HideFeedback()
+    {
+        if (_feedbackAnimation != null)
+            StopCoroutine(_feedbackAnimation);
+        if (feedbackRenderer != null)
+            feedbackRenderer.gameObject.SetActive(false);
+
+        _feedbackAnimation = null;
     }
 
     private void ShowHint()
     {
-        if (!enableHighlightHint || highlightHintSprite == null || _hintObject != null)
+        if (!enableHighlightHint || highlightHintSprite == null || highlightRenderer == null ||
+            highlightRenderer.gameObject.activeSelf)
             return;
 
-        _hintObject = CreateSpriteObject(highlightHintSprite, "Highlight Hint");
+        highlightRenderer.sprite = highlightHintSprite;
+        highlightRenderer.gameObject.SetActive(true);
     }
 
     private void HideHint()
     {
-        if (_hintObject == null)
-            return;
-
-        Destroy(_hintObject);
-        _hintObject = null;
-    }
-
-    private GameObject CreateSpriteObject(Sprite sprite, string objectName)
-    {
-        GameObject spriteObject = new GameObject(objectName);
-        SpriteRenderer spriteRenderer = spriteObject.AddComponent<SpriteRenderer>();
-        spriteRenderer.sprite = sprite;
-        spriteRenderer.sortingOrder = 100;
-        spriteObject.transform.localScale = Vector3.one * feedbackScale;
-        return spriteObject;
+        if (highlightRenderer != null)
+            highlightRenderer.gameObject.SetActive(false);
     }
 
     private bool TryPutDown(PlayerController player)

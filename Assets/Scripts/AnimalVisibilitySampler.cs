@@ -24,6 +24,7 @@ public class AnimalVisibilitySampler : MonoBehaviour
     [SerializeField] private float graceTime = 0.15f;
 
     [Header("Rendering")]
+    [SerializeField] private Camera visibilityCamera;
     [Tooltip("Height in pixels of the internal visibility render. Width follows the game's aspect ratio.")]
     [SerializeField] private int textureHeight = 90;
     [Tooltip("Excludes the player's layer from the visibility render, so the player never blocks the view of an animal.")]
@@ -36,7 +37,6 @@ public class AnimalVisibilitySampler : MonoBehaviour
     private const int SilhouetteLayer = 31;
 
     private Camera _camera;
-    private Camera _visibilityCamera;
     private RenderTexture _visibilityTexture;
     private RenderTexture _silhouetteTexture;
     private Material _keyMaterial;
@@ -124,7 +124,7 @@ public class AnimalVisibilitySampler : MonoBehaviour
         _animalMask = LayerMask.GetMask("Animal");
         _bestFirst = CompareByPreference;
 
-        if (CreateVisibilityCamera())
+        if (InitializeVisibilityCamera())
             _checkLoop = StartCoroutine(CheckForVisibleAnimals());
     }
 
@@ -190,7 +190,7 @@ public class AnimalVisibilitySampler : MonoBehaviour
         animal = null;
         center = default;
 
-        if (_visibilityCamera == null)
+        if (visibilityCamera == null)
             return false;
 
         GatherCandidates(OverlapAnimalsInRange());
@@ -340,13 +340,14 @@ public class AnimalVisibilitySampler : MonoBehaviour
 
     private void SubmitRender(RenderTexture destination)
     {
-        _visibilityCamera.aspect = _camera.aspect;
-        _visibilityCamera.orthographic = _camera.orthographic;
-        _visibilityCamera.orthographicSize = _camera.orthographicSize;
-        _visibilityCamera.fieldOfView = _camera.fieldOfView;
-        _visibilityCamera.targetTexture = destination;
+        visibilityCamera.transform.SetPositionAndRotation(_camera.transform.position, _camera.transform.rotation);
+        visibilityCamera.aspect = _camera.aspect;
+        visibilityCamera.orthographic = _camera.orthographic;
+        visibilityCamera.orthographicSize = _camera.orthographicSize;
+        visibilityCamera.fieldOfView = _camera.fieldOfView;
+        visibilityCamera.targetTexture = destination;
 
-        RenderPipeline.SubmitRenderRequest(_visibilityCamera,
+        RenderPipeline.SubmitRenderRequest(visibilityCamera,
             new UniversalRenderPipeline.SingleCameraRequest { destination = destination });
     }
 
@@ -366,16 +367,16 @@ public class AnimalVisibilitySampler : MonoBehaviour
             target.layer = SilhouetteLayer;
         }
 
-        int cullingMask = _visibilityCamera.cullingMask;
+        int cullingMask = visibilityCamera.cullingMask;
 
         try
         {
-            _visibilityCamera.cullingMask = 1 << SilhouetteLayer;
+            visibilityCamera.cullingMask = 1 << SilhouetteLayer;
             SubmitRender(_silhouetteTexture);
         }
         finally
         {
-            _visibilityCamera.cullingMask = cullingMask;
+            visibilityCamera.cullingMask = cullingMask;
 
             for (int i = 0; i < _silhouetteObjects.Count; i++)
                 _silhouetteObjects[i].layer = _silhouetteOriginalLayers[i];
@@ -520,11 +521,18 @@ public class AnimalVisibilitySampler : MonoBehaviour
         RefreshVisibleAnimal();
     }
 
-    private bool CreateVisibilityCamera()
+    private bool InitializeVisibilityCamera()
     {
         if (_camera == null)
         {
             Debug.LogError("[AnimalVisibilitySampler] No main camera found. Animal visibility is disabled.");
+            return false;
+        }
+
+        if (visibilityCamera == null ||
+            !visibilityCamera.TryGetComponent(out UniversalAdditionalCameraData cameraData))
+        {
+            Debug.LogError("[AnimalVisibilitySampler] Assign a visibility camera with URP camera data.", this);
             return false;
         }
 
@@ -568,30 +576,25 @@ public class AnimalVisibilitySampler : MonoBehaviour
         if (_keyMaterial.HasProperty("_Surface"))
             _keyMaterial.SetFloat("_Surface", 0f);
 
-        var cameraObject = new GameObject("AnimalVisibilityCamera");
-        cameraObject.transform.SetParent(_camera.transform, false);
-
-        _visibilityCamera = cameraObject.AddComponent<Camera>();
-        _visibilityCamera.CopyFrom(_camera);
-        _visibilityCamera.enabled = false;
-        _visibilityCamera.targetTexture = _visibilityTexture;
-        _visibilityCamera.clearFlags = CameraClearFlags.SolidColor;
-        _visibilityCamera.backgroundColor = Color.black;
+        visibilityCamera.CopyFrom(_camera);
+        visibilityCamera.enabled = false;
+        visibilityCamera.targetTexture = _visibilityTexture;
+        visibilityCamera.clearFlags = CameraClearFlags.SolidColor;
+        visibilityCamera.backgroundColor = Color.black;
         // Skip the UI layer, and the player's own layer so the player never blocks an animal.
         int excludedLayers = (1 << UiLayer) | (ignorePlayer ? 1 << PlayerLayer : 0);
-        _visibilityCamera.cullingMask = ~excludedLayers;
-        _visibilityCamera.allowHDR = false;
-        _visibilityCamera.allowMSAA = false;
-        _visibilityCamera.useOcclusionCulling = false;
-        _visibilityCamera.depthTextureMode = DepthTextureMode.None;
+        visibilityCamera.cullingMask = ~excludedLayers;
+        visibilityCamera.allowHDR = false;
+        visibilityCamera.allowMSAA = false;
+        visibilityCamera.useOcclusionCulling = false;
+        visibilityCamera.depthTextureMode = DepthTextureMode.None;
 
-        UniversalAdditionalCameraData cameraData = _visibilityCamera.GetUniversalAdditionalCameraData();
         cameraData.renderPostProcessing = false;
         cameraData.renderShadows = false;
         cameraData.requiresColorOption = CameraOverrideOption.Off;
         cameraData.requiresDepthOption = CameraOverrideOption.Off;
 
-        if (!RenderPipeline.SupportsRenderRequest(_visibilityCamera, new UniversalRenderPipeline.SingleCameraRequest()))
+        if (!RenderPipeline.SupportsRenderRequest(visibilityCamera, new UniversalRenderPipeline.SingleCameraRequest()))
         {
             Debug.LogError("[AnimalVisibilitySampler] URP render requests are not supported. Animal visibility is disabled.");
             DisposeResources();
@@ -614,11 +617,8 @@ public class AnimalVisibilitySampler : MonoBehaviour
 
     private void DisposeResources()
     {
-        if (_visibilityCamera != null)
-        {
-            Destroy(_visibilityCamera.gameObject);
-            _visibilityCamera = null;
-        }
+        if (visibilityCamera != null)
+            visibilityCamera.targetTexture = null;
 
         if (_visibilityTexture != null)
         {
@@ -643,7 +643,7 @@ public class AnimalVisibilitySampler : MonoBehaviour
 
     private void LogVisibilityDebug()
     {
-        string message = _visibilityCamera == null
+        string message = visibilityCamera == null
             ? "Animal visibility rendering is unavailable"
             : Paused
                 ? "Holding an item: camera stays away"
