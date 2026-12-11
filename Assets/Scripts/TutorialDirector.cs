@@ -25,7 +25,6 @@ public class TutorialDirector : MonoBehaviour
     [SerializeField] private DialogueSequence bullDialogue;
 
     [Header("Tuning")]
-    [SerializeField] private float introDelay = 0.75f;
     [SerializeField] private float firstCowRadius = 11f;
     [SerializeField] private float troughRadius = 7f;
     [SerializeField] private float hiddenCowRadius = 9f;
@@ -33,7 +32,6 @@ public class TutorialDirector : MonoBehaviour
     [SerializeField, Range(0.1f, 1f)] private float triggerRadiusScale = 0.85f;
 
     private UIManager _ui;
-    private float _startTime;
     private string _activeDialogue;
     private Transform _activeDialogueAnchor;
     private float _activeDialogueRadius;
@@ -46,6 +44,20 @@ public class TutorialDirector : MonoBehaviour
     private bool _bullComplete;
     private bool _waitingForBook;
     private bool _bookWasOpened;
+
+    public bool CanStartTutorial =>
+        isActiveAndEnabled && !_introComplete && _activeDialogue == null && !_waitingForBook;
+
+    public void StartTutorial()
+    {
+        if (!CanStartTutorial || _ui == null || _ui.IsBlockingGameplay)
+            return;
+
+        if (introDialogue == null)
+            BeginAlbumPrompt();
+        else
+            Begin("intro", introDialogue, allowMovement: false);
+    }
 
     private void Start()
     {
@@ -66,7 +78,6 @@ public class TutorialDirector : MonoBehaviour
             progression = FindFirstObjectByType<PhotoProgression>();
 
         _ui = UIManager.Instance;
-        _startTime = Time.unscaledTime;
 
         if (troughPivot != null)
         {
@@ -137,16 +148,8 @@ public class TutorialDirector : MonoBehaviour
             return;
         }
 
-        if (_ui.IsBlockingGameplay)
+        if (!_introComplete || _ui.IsBlockingGameplay)
             return;
-
-        if (!_introComplete)
-        {
-            if (Time.unscaledTime - _startTime >= introDelay)
-                BeginIntro();
-
-            return;
-        }
 
         // Each tutorial is checked independently so the player can meet the cows,
         // trough and bull in any order. Finishing one dialogue never gates another.
@@ -203,17 +206,6 @@ public class TutorialDirector : MonoBehaviour
             bull != null && !bull.HasBeenPhotographed && IsNear(bull.transform, bullRadius))
             Begin("bull", bullDialogue,
                 conversationAnchor: bull.transform, conversationRadius: bullRadius);
-    }
-
-    private void BeginIntro()
-    {
-        if (introDialogue == null)
-        {
-            BeginAlbumPrompt();
-            return;
-        }
-
-        Begin("intro", introDialogue, allowMovement: false);
     }
 
     private void BeginAlbumPrompt()

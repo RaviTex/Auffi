@@ -2856,7 +2856,7 @@ GameObject:
   - component: {fileID: 9219570955821631836}
   - component: {fileID: 5189312071301424010}
   m_Layer: 0
-  m_Name: Ranger Prototype
+  m_Name: Tutorial Man Prototype
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

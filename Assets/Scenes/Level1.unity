@@ -2182,7 +2182,6 @@ MonoBehaviour:
   troughDialogue: {fileID: 11400000, guid: 6588779d911f9c80db17872acf796b5f, type: 2}
   hiddenCowDialogue: {fileID: 11400000, guid: 601a626ffb4b76853a4d0b690b3b342f, type: 2}
   bullDialogue: {fileID: 11400000, guid: f35a24eeb81127720879e90b113ca817, type: 2}
-  introDelay: 0.75
   firstCowRadius: 8
   troughRadius: 7
   hiddenCowRadius: 9
@@ -2203,6 +2202,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &791513127 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8641448113109992181, guid: da151ea3a681324e4b8b4f94fea866b6, type: 3}
+  m_PrefabInstance: {fileID: 1108674216}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &791513130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791513127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0712c6e7c1af4c17927668457cc74744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialMan
+  focusPoint: {fileID: 0}
+  outlineRoot: {fileID: 0}
+  tutorial: {fileID: 603529670}
+--- !u!136 &791513131
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791513127}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.5
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2533,7 +2575,7 @@ PrefabInstance:
       objectReference: {fileID: 940143993}
     - target: {fileID: 8641448113109992181, guid: da151ea3a681324e4b8b4f94fea866b6, type: 3}
       propertyPath: m_Name
-      value: NPC Ranger
+      value: Tutorial Man
       objectReference: {fileID: 0}
     - target: {fileID: 9219570955821631836, guid: da151ea3a681324e4b8b4f94fea866b6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2578,7 +2620,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8641448113109992181, guid: da151ea3a681324e4b8b4f94fea866b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 791513131}
+    - targetCorrespondingSourceObject: {fileID: 8641448113109992181, guid: da151ea3a681324e4b8b4f94fea866b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 791513130}
   m_SourcePrefab: {fileID: 100100000, guid: da151ea3a681324e4b8b4f94fea866b6, type: 3}
 --- !u!1 &1179409164 stripped
 GameObject:
