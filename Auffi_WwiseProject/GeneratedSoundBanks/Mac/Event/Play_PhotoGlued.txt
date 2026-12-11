@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	3832254843	Play_PhotoGlued			\Default Work Unit\Ui_Audio\Play_PhotoGlued	
+

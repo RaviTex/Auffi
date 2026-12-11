@@ -17,16 +17,20 @@ namespace AK
         static const AkUniqueID PLAY_CLOSEBOOK = 589838253U;
         static const AkUniqueID PLAY_COWBELLS = 1719156379U;
         static const AkUniqueID PLAY_COWMOO = 1349429770U;
+        static const AkUniqueID PLAY_FILLBAR = 1408927740U;
         static const AkUniqueID PLAY_FLIPPAGE = 3381182402U;
         static const AkUniqueID PLAY_GATEOPEN = 3788303255U;
         static const AkUniqueID PLAY_MEADOWSATMOS = 3666405554U;
         static const AkUniqueID PLAY_OPENBOOK = 2994691321U;
+        static const AkUniqueID PLAY_PHOTOCOLLECTED = 8798955U;
+        static const AkUniqueID PLAY_PHOTOGLUED = 3832254843U;
         static const AkUniqueID PLAY_PHOTOINDICATOR = 672536345U;
         static const AkUniqueID PLAY_PICKUP = 3860455926U;
         static const AkUniqueID PLAY_POSITIVEFEEDBACK = 2928908110U;
         static const AkUniqueID PLAY_WALKINGLOOP_MEADOWS = 2312064978U;
         static const AkUniqueID PLAY_WINDBACKGROUND = 952778856U;
         static const AkUniqueID STOP_COWBELLS = 400483453U;
+        static const AkUniqueID STOP_FILLBAR = 616929362U;
         static const AkUniqueID STOP_MEADOWSATMOS = 3774287820U;
         static const AkUniqueID STOP_WALKINGLOOP_MEADOWS = 2235773436U;
     } // namespace EVENTS
@@ -45,6 +49,11 @@ namespace AK
         } // namespace INTERACT_ITEM
 
     } // namespace SWITCHES
+
+    namespace GAME_PARAMETERS
+    {
+        static const AkUniqueID FILLMETER = 1534935733U;
+    } // namespace GAME_PARAMETERS
 
     namespace BANKS
     {

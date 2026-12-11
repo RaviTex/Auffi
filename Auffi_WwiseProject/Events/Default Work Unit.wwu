@@ -67,6 +67,42 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_FillBar" ID="{67352998-6E57-45F9-84A5-8CE099EA1403}">
+							<ChildrenList>
+								<Action Name="" ID="{C238695A-06F4-4D59-AF99-3A3F87D469CB}" ShortID="1018402977">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="FillBar" ID="{A455AB62-4E20-446D-8207-C62C92289FF0}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Stop_FillBar" ID="{F9B843CE-CA88-4850-A69A-97CB468DD697}">
+							<ChildrenList>
+								<Action Name="" ID="{9F668423-EE57-45EA-9CED-10800A6F46B1}" ShortID="260789552">
+									<PropertyList>
+										<Property Name="ActionType" Type="int16" Value="2"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="FillBar" ID="{A455AB62-4E20-446D-8207-C62C92289FF0}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_PutCameraAway" ID="{B07DBE00-F2A0-4158-B79A-9A9457451A82}">
+							<ChildrenList>
+								<Action Name="" ID="{F558233F-E96A-4B10-9CF9-D505F789E158}" ShortID="289642415">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Atmosphere_Audio" ID="{76F796A8-7D37-43B2-A602-A7649DB0D6C0}" ShortID="700932037">
