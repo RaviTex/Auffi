@@ -92,6 +92,17 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_PutCameraAway" ID="{B07DBE00-F2A0-4158-B79A-9A9457451A82}">
+							<ChildrenList>
+								<Action Name="" ID="{F558233F-E96A-4B10-9CF9-D505F789E158}" ShortID="289642415">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Atmosphere_Audio" ID="{76F796A8-7D37-43B2-A602-A7649DB0D6C0}" ShortID="700932037">

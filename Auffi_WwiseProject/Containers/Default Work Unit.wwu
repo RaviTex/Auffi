@@ -218,35 +218,6 @@
 										<ActiveSource Name="Silence" ID="{20005BFE-A99F-456D-ACB2-006B0DA6ACF8}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
-								<Sound Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" ShortID="690592895">
-									<PropertyList>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>6</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{E2B4324E-ECAA-465D-8BB3-B7C047AC114C}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="PuttingBackCamera" ID="{8E2BFE4A-7831-42E6-AD73-7159400472D4}">
-											<Language>SFX</Language>
-											<AudioFile>PuttingBackCamera.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="799763590"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="PuttingBackCamera" ID="{8E2BFE4A-7831-42E6-AD73-7159400472D4}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
 							</ChildrenList>
 							<ObjectLists>
 								<ObjectList Name="Playlist">
@@ -254,13 +225,6 @@
 										<ReferenceList>
 											<Reference Name="PlaylistObject">
 												<ObjectRef Name="Camera_Shutter" ID="{1943DBEB-5225-4CDC-BAAD-FFA16017F3D1}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
-											</Reference>
-										</ReferenceList>
-									</PluginInnerObject>
-									<PluginInnerObject Name="" ID="{67F57E97-F9C7-446E-A34D-3D9354A3CADE}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
-										<ReferenceList>
-											<Reference Name="PlaylistObject">
-												<ObjectRef Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
 											</Reference>
 										</ReferenceList>
 									</PluginInnerObject>
@@ -457,6 +421,35 @@
 							</ObjectLists>
 							<ActiveSourceList>
 								<ActiveSource Name="Synth One" ID="{4CF5376A-4C35-4BD7-9742-A211D850A415}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" ShortID="690592895">
+							<PropertyList>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>6</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{E2B4324E-ECAA-465D-8BB3-B7C047AC114C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="PuttingBackCamera" ID="{8E2BFE4A-7831-42E6-AD73-7159400472D4}">
+									<Language>SFX</Language>
+									<AudioFile>PuttingBackCamera.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="799763590"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="PuttingBackCamera" ID="{8E2BFE4A-7831-42E6-AD73-7159400472D4}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
