@@ -11,7 +11,7 @@
     "GUID": "{F8CE760F-79D5-4B65-85AE-800D278E54CB}",
     "Color": "13",
     "Language": "SFX",
-    "Hash": "{DFCA48C5-0FB2-AA6F-F29E-14D65A3EE249}",
+    "Hash": "{F1D0775D-6019-6E2E-2E6F-FAF8FAB78ED9}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Auffi_MainSoundbank",
     "ShortName": "Auffi_MainSoundbank",
     "Path": "Auffi_MainSoundbank.bnk",
@@ -23,6 +23,14 @@
       "Location": "Memory",
       "ShortName": "Animals, Farm, Cows, Mooing On A Field SND35954 S04.wav",
       "CachePath": "92/{92BFDD8C-74B6-3A79-97CA-339380B70987}.wem"
+     },
+     {
+      "Id": "61371998",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "PullingOutCamera.wav",
+      "CachePath": "BB/{BBFE23A9-E2C3-4B88-093E-C8ABBAE2B252}.wem"
      },
      {
       "Id": "179488899",
@@ -89,14 +97,6 @@
       "CachePath": "1D/{1D56FDA0-9FE1-30C3-11CC-0CED79CDA5B8}.wem"
      },
      {
-      "Id": "659180512",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Games, Video, Notifications 19 SND83187 S00 - Pitch 131_0.wav",
-      "CachePath": "AF/{AFB60EE0-B37B-728A-7117-328CB6CFE4EB}.wem"
-     },
-     {
       "Id": "726661494",
       "Language": "SFX",
       "Streaming": "false",
@@ -111,6 +111,14 @@
       "Location": "Memory",
       "ShortName": "Animals, Farm, Cows, Mooing On A Field SND35954 S04 1.wav",
       "CachePath": "92/{92BFDD8C-74B6-3A79-97CA-339380B70987}.wem"
+     },
+     {
+      "Id": "799763590",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "PuttingBackCamera.wav",
+      "CachePath": "43/{436C2F87-28C3-D73B-A4EA-9E97F639121D}.wem"
      },
      {
       "Id": "808035373",
@@ -172,6 +180,15 @@
     "Plugins": {
      "Custom": [
       {
+       "Id": "77345020",
+       "Name": "Synth One",
+       "ObjectPath": "\\Containers\\Default Work Unit\\TakePhoto\\FillBar\\Synth One",
+       "GUID": "{4CF5376A-4C35-4BD7-9742-A211D850A415}",
+       "Color": "13",
+       "LibName": "Wwise Synth One",
+       "LibId": "9699330"
+      },
+      {
        "Id": "910203671",
        "Name": "Silence",
        "ObjectPath": "\\Containers\\Default Work Unit\\TakePhoto\\Shutter\\Break\\Silence",
@@ -190,8 +207,8 @@
       "GUID": "{100B7577-B595-49A6-AC21-58C0D239E9B4}",
       "Color": "3",
       "DurationType": "OneShot",
-      "DurationMin": "3.7652085",
-      "DurationMax": "3.7652085",
+      "DurationMin": "3.0267024",
+      "DurationMax": "3.3694735",
       "MediaRefs": [
        {
         "Id": "376936524"
@@ -206,7 +223,7 @@
         "Id": "726661494"
        },
        {
-        "Id": "808035373"
+        "Id": "799763590"
        },
        {
         "Id": "812924666"
@@ -275,6 +292,21 @@
       ]
      },
      {
+      "Id": "1408927740",
+      "Name": "Play_FillBar",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Play_FillBar",
+      "GUID": "{67352998-6E57-45F9-84A5-8CE099EA1403}",
+      "Color": "3",
+      "DurationType": "Unknown",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "77345020"
+        }
+       ]
+      }
+     },
+     {
       "Id": "3666405554",
       "Name": "Play_MeadowsAtmos",
       "ObjectPath": "\\Events\\Default Work Unit\\Atmosphere_Audio\\Play_MeadowsAtmos",
@@ -288,17 +320,32 @@
       ]
      },
      {
+      "Id": "8798955",
+      "Name": "Play_PhotoCollected",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Play_PhotoCollected",
+      "GUID": "{264BB632-7629-4413-8FE2-16007EADAFA2}",
+      "Color": "3",
+      "DurationType": "OneShot",
+      "DurationMin": "0.5556667",
+      "DurationMax": "0.5556667",
+      "MediaRefs": [
+       {
+        "Id": "808035373"
+       }
+      ]
+     },
+     {
       "Id": "672536345",
       "Name": "Play_PhotoIndicator",
       "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Play_PhotoIndicator",
       "GUID": "{37D3EE3F-785D-4ECA-AA02-4E96A925DE2D}",
       "Color": "3",
       "DurationType": "OneShot",
-      "DurationMin": "0.759375",
-      "DurationMax": "0.759375",
+      "DurationMin": "1.2708334",
+      "DurationMax": "1.2708334",
       "MediaRefs": [
        {
-        "Id": "659180512"
+        "Id": "61371998"
        }
       ]
      },
@@ -327,6 +374,17 @@
       "DurationMax": "0"
      },
      {
+      "Id": "616929362",
+      "Name": "Stop_FillBar",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Stop_FillBar",
+      "GUID": "{F9B843CE-CA88-4850-A69A-97CB468DD697}",
+      "Color": "3",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
       "Id": "3774287820",
       "Name": "Stop_MeadowsAtmos",
       "ObjectPath": "\\Events\\Default Work Unit\\Atmosphere_Audio\\Stop_MeadowsAtmos",
@@ -348,9 +406,18 @@
       "DurationMin": "0",
       "DurationMax": "0"
      }
+    ],
+    "GameParameters": [
+     {
+      "Id": "1534935733",
+      "Name": "FillMeter",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\FillMeter",
+      "GUID": "{90B5695B-71E9-42A0-9026-4989A2FF646E}",
+      "Color": "2"
+     }
     ]
    }
   ],
-  "FileHash": "{544D52C2-2A43-D7DD-1301-9FF43811CE4D}"
+  "FileHash": "{B9BCCF31-34CE-39C4-A8D3-88B96040B365}"
  }
 }

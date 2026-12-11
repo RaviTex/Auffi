@@ -250,31 +250,31 @@
 							</ChildrenList>
 							<ObjectLists>
 								<ObjectList Name="Playlist">
-									<PluginInnerObject Name="" ID="{245CFC58-27C3-4121-8255-0F90F3894AA7}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+									<PluginInnerObject Name="" ID="{938C7675-08B5-4A9A-9341-D676E1854548}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
 										<ReferenceList>
 											<Reference Name="PlaylistObject">
 												<ObjectRef Name="Camera_Shutter" ID="{1943DBEB-5225-4CDC-BAAD-FFA16017F3D1}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
 											</Reference>
 										</ReferenceList>
 									</PluginInnerObject>
-									<PluginInnerObject Name="" ID="{CC1FB94B-B732-49AB-8EA4-CE7E7297311A}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+									<PluginInnerObject Name="" ID="{67F57E97-F9C7-446E-A34D-3D9354A3CADE}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+										<ReferenceList>
+											<Reference Name="PlaylistObject">
+												<ObjectRef Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+											</Reference>
+										</ReferenceList>
+									</PluginInnerObject>
+									<PluginInnerObject Name="" ID="{8C4FBCDB-BD0E-456E-86C0-B34C3E9E6870}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
 										<ReferenceList>
 											<Reference Name="PlaylistObject">
 												<ObjectRef Name="Printing" ID="{BD694E90-488A-4FD9-A22F-861B4D945661}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
 											</Reference>
 										</ReferenceList>
 									</PluginInnerObject>
-									<PluginInnerObject Name="" ID="{39F7D3CD-1CC5-4DDC-B381-489F3FBA11E5}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+									<PluginInnerObject Name="" ID="{DBBA4898-7A5C-4132-8147-185547075D9C}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
 										<ReferenceList>
 											<Reference Name="PlaylistObject">
 												<ObjectRef Name="Break" ID="{DC3F7B66-B62F-4109-8D5B-DC8C21D444FF}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
-											</Reference>
-										</ReferenceList>
-									</PluginInnerObject>
-									<PluginInnerObject Name="" ID="{E9A24C7D-C176-46EC-918E-903270DB93D7}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
-										<ReferenceList>
-											<Reference Name="PlaylistObject">
-												<ObjectRef Name="PuttingBackCamera" ID="{EEC48679-5F26-4CD1-AABF-5833224E09DD}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
 											</Reference>
 										</ReferenceList>
 									</PluginInnerObject>
@@ -345,6 +345,118 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="Camera_Sparkle" ID="{ED4FF5F4-0ADB-4341-8678-0D4903E42E3D}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="FillBar" ID="{A455AB62-4E20-446D-8207-C62C92289FF0}" ShortID="523779551">
+							<PropertyList>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-7</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{E2B4324E-ECAA-465D-8BB3-B7C047AC114C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<SourcePlugin Name="Tone Generator" ID="{B9E16236-AB79-4EBD-A578-837B2A1D339A}" ShortID="177326875" PluginName="Wwise Tone Generator" CompanyID="0" PluginID="102">
+									<PropertyList>
+										<Property Name="FixDur" Type="Real32" Value="10"/>
+									</PropertyList>
+									<Language>SFX</Language>
+								</SourcePlugin>
+								<SourcePlugin Name="Synth One" ID="{4CF5376A-4C35-4BD7-9742-A211D850A415}" ShortID="77345020" PluginName="Wwise Synth One" CompanyID="0" PluginID="148">
+									<PropertyList>
+										<Property Name="BaseFrequency" Type="Real32" Value="276"/>
+										<Property Name="FrequencyMode" Type="int32" Value="1"/>
+									</PropertyList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<RTPC Name="" ID="{585FDBC5-F9F1-45A2-999F-AA898100D834}" ShortID="962869579">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="OutputLevel"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<Custom>
+															<ModulatorEnvelope Name="Modulator Envelope (Custom)" ID="{FE1AEBD8-EC9C-4A24-B4BF-6CBFAB533881}" ShortID="167036203">
+																<PropertyList>
+																	<Property Name="EnvelopeAttackTime" Type="Real64" Value="0.01"/>
+																</PropertyList>
+															</ModulatorEnvelope>
+														</Custom>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{1A5D0F12-41BA-43C5-A585-D6288D10BFA5}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-96</YPos>
+																		<Flags>21</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>1</XPos>
+																		<YPos>0</YPos>
+																		<Flags>53</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</ObjectList>
+									</ObjectLists>
+									<Language>SFX</Language>
+								</SourcePlugin>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{917A0E4B-1E1F-4875-8D8C-CF9992209E8C}" ShortID="450561849">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Pitch"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="FillMeter" ID="{90B5695B-71E9-42A0-9026-4989A2FF646E}" WorkUnitID="{3CBED16A-F8D7-4719-9DB5-5A9E385FDD94}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{796FE4FA-1ACC-4F90-B4E2-A2656BF03583}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="65537"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>-690</YPos>
+																<Flags>5</Flags>
+																<SegmentShape>Exp1</SegmentShape>
+															</Point>
+															<Point>
+																<XPos>1</XPos>
+																<YPos>1895</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="Synth One" ID="{4CF5376A-4C35-4BD7-9742-A211D850A415}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
