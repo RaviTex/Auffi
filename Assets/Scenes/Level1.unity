@@ -3452,6 +3452,63 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1232278912210772217, guid: e4dbd3f90c905604884c7ba803c87941, type: 3}
+--- !u!1001 &2031325003
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -831
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -9
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -346
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 534974443786421423, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295518493623548142, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
+      propertyPath: m_Name
+      value: Terrain
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c44503905854fcd4ba7cd2680952b713, type: 3}
 --- !u!114 &2105485225 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6400000000000000001, guid: 917dc2334ca2f64d29bd8f9ad5398f5b, type: 3}
@@ -3882,3 +3939,4 @@ SceneRoots:
   - {fileID: 515165495}
   - {fileID: 603529671}
   - {fileID: 1108674216}
+  - {fileID: 2031325003}
