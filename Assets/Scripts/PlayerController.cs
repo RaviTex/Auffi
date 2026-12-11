@@ -56,6 +56,10 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Normalized time in the camera out state at which the take out animation has finished.")]
     [Range(0f, 1f)]
     [SerializeField] private float cameraOutNormalizedTime = 0.64f;
+    [Tooltip("Animator state played while the camera is out and the player stands still.")]
+    [SerializeField] private string cameraOutIdleStateName = "CameraOutIdle";
+    [Tooltip("Animator state played while the camera is out and the player walks.")]
+    [SerializeField] private string cameraWalkStateName = "WalkWithCamera_Strafing";
 
     [Header("Audio")] [SerializeField] private AK.Wwise.Event playPlayerCanTakePhoto;
     [SerializeField] private AK.Wwise.Event playPlayerHasTakenPhoto;
@@ -72,6 +76,7 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public PlayerInventory inventory;
     
     private const int MaxInteractablesDetected = 8;
+    private const string CameraOutTimeParameter = "CameraOutTime";
 
     private Rigidbody _rb;
     private CapsuleCollider _capsule;
@@ -107,6 +112,11 @@ public class PlayerController : MonoBehaviour
 
         if (cameraController == null)
             cameraController = FindFirstObjectByType<CameraController>();
+
+        // The camera-out idle state uses this parameter as its normalized motion time,
+        // which keeps the final take-picture pose instead of replaying the animation.
+        if (animator != null)
+            animator.SetFloat(CameraOutTimeParameter, 1f);
 
         float baseYaw = cameraController != null ? cameraController.BaseYaw : -45f;
         Quaternion yawRotation = Quaternion.Euler(0f, baseYaw, 0f);
@@ -213,7 +223,22 @@ public class PlayerController : MonoBehaviour
             return true;
 
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-        return state.IsName(cameraOutStateName) && state.normalizedTime >= cameraOutNormalizedTime;
+
+        if (state.IsName(cameraOutStateName))
+            return state.normalizedTime >= cameraOutNormalizedTime;
+
+        // Walking and idling with the camera out both use states that already hold the
+        // raised camera pose, so photos stay available there too.
+        if (state.IsName(cameraOutIdleStateName) || state.IsName(cameraWalkStateName))
+            return true;
+
+        if (animator.IsInTransition(0))
+        {
+            AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(0);
+            return next.IsName(cameraOutIdleStateName) || next.IsName(cameraWalkStateName);
+        }
+
+        return false;
     }
 
     private void FreezeMovement()

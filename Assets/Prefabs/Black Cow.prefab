@@ -1563,9 +1563,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5161846652426606916}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.26192814, y: -0.7016788, z: -0.62076175, w: 0.23172277}
-  m_LocalPosition: {x: -0.008092791, y: 0.0038119752, z: 0.0008605035}
-  m_LocalScale: {x: 0.00064647885, y: 0.00064647885, z: 0.00064647885}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1568490935616643872}
@@ -1598,6 +1598,7 @@ MonoBehaviour:
   heartRiseDistance: 1
   heartDuration: 1.2
   heartScale: 1
+  canGraze: 1
   grazingChance: 0.5
   minGrazingSwitchTime: 10
   maxGrazingSwitchTime: 30
