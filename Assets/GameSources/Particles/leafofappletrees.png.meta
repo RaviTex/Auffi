@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: abd8ecca6706f844799ff68efa36abda
+guid: ef994bb9d774b294ab4e5650f34a7b06
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5574716972833804278
-    second: leafofappletrees 1_0
+      213: 2327389161630746940
+    second: leafofappletrees_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: leafofappletrees 1_0
+      name: leafofappletrees_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a0076e60370a2a2b0800000000000000
-      internalID: -5574716972833804278
+      spriteID: c3948198c1c8c4020800000000000000
+      internalID: 2327389161630746940
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      leafofappletrees 1_0: -5574716972833804278
+      leafofappletrees_0: 2327389161630746940
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
