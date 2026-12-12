@@ -29,6 +29,7 @@ public class Animal : MonoBehaviour
     [Header("Photo Reaction")]
     [Tooltip("Sprite spawned above the animal after it has been photographed.")]
     [SerializeField] private Sprite heartSprite;
+    [SerializeField] private SpriteRenderer heartRenderer;
     [Tooltip("World-space height above the animal where the heart appears.")]
     [SerializeField] private float heartSpawnHeight = 2f;
     [SerializeField] private float heartRiseDistance = 1f;
@@ -121,7 +122,7 @@ public class Animal : MonoBehaviour
 
         HasBeenPhotographed = true;
 
-        if (heartSprite != null)
+        if (heartSprite != null && heartRenderer != null)
             StartCoroutine(PlayHeartReaction());
         hasBeenPhotograph.Invoke();
     }
@@ -129,14 +130,11 @@ public class Animal : MonoBehaviour
     private IEnumerator PlayHeartReaction()
     {
         Camera cam = Camera.main;
-        GameObject heart = new GameObject("Photo Heart");
-        SpriteRenderer spriteRenderer = heart.AddComponent<SpriteRenderer>();
-        spriteRenderer.sprite = heartSprite;
-        spriteRenderer.sortingOrder = 100;
-        heart.transform.localScale = Vector3.one * heartScale;
+        Transform heart = heartRenderer.transform;
+        heartRenderer.sprite = heartSprite;
+        heart.gameObject.SetActive(true);
 
         Vector3 anchor = transform.position + Vector3.up * heartSpawnHeight;
-        Vector3 pivotOffset = heartSprite.bounds.center * heartScale;
         Quaternion rotation = cam != null ? cam.transform.rotation : Quaternion.identity;
 
         float elapsed = 0f;
@@ -148,18 +146,24 @@ public class Animal : MonoBehaviour
             if (cam != null)
                 rotation = cam.transform.rotation;
 
-            heart.transform.SetPositionAndRotation(
-                anchor + Vector3.up * (heartRiseDistance * t) - rotation * pivotOffset,
-                rotation);
+            SpriteEffectPose.Set(heartRenderer,
+                anchor + Vector3.up * (heartRiseDistance * t), rotation, heartScale);
 
-            Color color = spriteRenderer.color;
+            Color color = heartRenderer.color;
             color.a = 1f - t;
-            spriteRenderer.color = color;
+            heartRenderer.color = color;
 
             yield return null;
         }
 
-        Destroy(heart);
+        heart.gameObject.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        if (heartRenderer != null)
+            heartRenderer.gameObject.SetActive(false);
     }
     
 }

@@ -63,6 +63,9 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Animator state played while the camera is out and the player stands still.")]
     [SerializeField] private string cameraOutIdleStateName = "CameraOutIdle";
 
+    [Header("Player UI")]
+    [SerializeField] private PhotoProgressRing photoRing;
+
     [Header("Audio")] [SerializeField] private AK.Wwise.Event playPlayerCanTakePhoto;
     [SerializeField] private AK.Wwise.Event playPlayerHasTakenPhoto;
     [SerializeField] private AK.Wwise.Event playPlayerWalking;
@@ -86,6 +89,7 @@ public class PlayerController : MonoBehaviour
     private CapsuleCollider _capsule;
     private AnimalVisibilitySampler _visibility;
     private InteractableOutline _outline;
+    private PlayerThoughtBubble _thoughtBubble;
 
     private readonly Collider[] _interactableHits = new Collider[MaxInteractablesDetected];
     private readonly List<Interactable> _nearbyInteractables = new List<Interactable>();
@@ -95,9 +99,7 @@ public class PlayerController : MonoBehaviour
     private Animal _highlightedAnimal;
     private Animal _photoTarget;
     private PhotoPhase _photoPhase;
-    private PhotoProgressRing _photoRing;
     private RigidbodyConstraints _constraintsBeforePhoto;
-    private bool _showCompletedRing;
     private Vector2 _input;
     private Vector3 _forward;
     private Vector3 _right;
@@ -115,6 +117,7 @@ public class PlayerController : MonoBehaviour
         _visibility = GetComponent<AnimalVisibilitySampler>();
         inventory = GetComponent<PlayerInventory>();
         _outline = GetComponent<InteractableOutline>();
+        _thoughtBubble = GetComponent<PlayerThoughtBubble>();
 
         if (cameraController == null)
             cameraController = FindFirstObjectByType<CameraController>();
@@ -134,8 +137,8 @@ public class PlayerController : MonoBehaviour
     {
         if (_photoPhase != PhotoPhase.None)
             EndPhotoSequence();
-        else if (_photoRing != null)
-            _photoRing.Hide();
+        else if (photoRing != null)
+            photoRing.Hide();
 
         if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
             animator.SetFloat(CameraStowWalkParameter, 0f);
@@ -167,7 +170,7 @@ public class PlayerController : MonoBehaviour
 
         if (_photoPhase != PhotoPhase.None)
         {
-            UpdatePhotoSequence(interact, candidate, uiHandled);
+            UpdatePhotoSequence(interact, candidate);
         }
         else if (!uiHandled && interact.WasPressedThisFrame())
         {
@@ -204,7 +207,7 @@ public class PlayerController : MonoBehaviour
 
     private void BeginPhotoSequence(Animal animal)
     {
-        if (_photoRing != null && !_photoRing.IsEmpty)
+        if (photoRing == null || !photoRing.IsEmpty)
             return;
 
         if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
@@ -225,12 +228,10 @@ public class PlayerController : MonoBehaviour
 
         inventory.SetItem(ItemType.Camera);
         playPlayerCanTakePhoto?.Post(gameObject);
-        if (_photoRing == null)
-            _photoRing = PhotoProgressRing.Create(transform, _capsule.center.y + _capsule.height * 0.5f);
-        _photoRing.Show(0f, false);
+        photoRing.Show(0f, false);
     }
 
-    private void UpdatePhotoSequence(InputAction interact, Animal candidate, bool uiHandled)
+    private void UpdatePhotoSequence(InputAction interact, Animal candidate)
     {
         if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
         {
@@ -241,48 +242,41 @@ public class PlayerController : MonoBehaviour
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
         bool raisingCamera = state.IsName(cameraOutStateName);
         bool cameraRaised = state.IsName(cameraOutIdleStateName);
-        bool released = !interact.IsPressed() || interact.WasReleasedThisFrame();
 
         if (_photoPhase == PhotoPhase.Aiming)
         {
+            bool released = !interact.IsPressed() || interact.WasReleasedThisFrame();
             if (_photoTarget == null || candidate != _photoTarget || released)
             {
-                StowCamera(false);
-                _photoRing.Drain();
+                StowCamera();
                 return;
             }
 
             if (cameraRaised || raisingCamera && state.normalizedTime >= 1f)
             {
                 Animal animal = _photoTarget;
-                StowCamera(true);
-                _photoRing.Show(1f, true);
+                photoRing.Show(1f, true);
+                StowCamera();
                 TakePhoto(animal);
             }
             else if (raisingCamera)
             {
-                _photoRing.Show(state.normalizedTime, false);
+                photoRing.Show(state.normalizedTime, false);
             }
 
             return;
         }
 
-        if (_showCompletedRing && (released || uiHandled))
-        {
-            _showCompletedRing = false;
-            _photoRing.Drain();
-        }
-
         if (!raisingCamera && !cameraRaised && !state.IsName(cameraPutBackStateName))
-            EndPhotoSequence(hideRing: _showCompletedRing);
+            EndPhotoSequence(hideRing: false);
     }
 
-    private void StowCamera(bool showCompletedRing)
+    private void StowCamera()
     {
         _rb.constraints = _constraintsBeforePhoto;
         _photoPhase = PhotoPhase.Stowing;
-        _showCompletedRing = showCompletedRing;
         _photoTarget = null;
+        photoRing.Drain();
         if (inventory.CurrentItem == ItemType.Camera)
             inventory.SetItem(ItemType.None);
     }
@@ -293,8 +287,8 @@ public class PlayerController : MonoBehaviour
             _rb.constraints = _constraintsBeforePhoto;
         _photoPhase = PhotoPhase.None;
         _photoTarget = null;
-        if (hideRing && _photoRing != null)
-            _photoRing.Hide();
+        if (hideRing && photoRing != null)
+            photoRing.Hide();
         if (inventory.CurrentItem == ItemType.Camera)
             inventory.SetItem(ItemType.None);
         if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
@@ -574,9 +568,13 @@ public class PlayerController : MonoBehaviour
 
     public void SetItem(ItemType item)
     {
+        bool receivedKey = item == ItemType.Key && inventory.CurrentItem != ItemType.Key;
         inventory.SetItem(item);
         if (_visibility != null)
             _visibility.Paused = inventory.IsHoldingItem;
+
+        if (receivedKey && _thoughtBubble != null)
+            _thoughtBubble.ShowUnlockHint();
     }
 
     public void PlayItemPickupSound(ItemType item)

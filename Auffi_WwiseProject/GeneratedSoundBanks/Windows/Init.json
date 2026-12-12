@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{ADE1478F-2497-A090-8FA2-5B6FCEBF1F2D}",
+    "Hash": "{91DAA08A-AE72-CFB2-EDC6-00A8FC3F2559}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -71,6 +71,15 @@
       "Color": "10"
      }
     ],
+    "GameParameters": [
+     {
+      "Id": "1534935733",
+      "Name": "FillMeter",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\FillMeter",
+      "GUID": "{90B5695B-71E9-42A0-9026-4989A2FF646E}",
+      "Color": "2"
+     }
+    ],
     "SwitchGroups": [
      {
       "Id": "517931375",
@@ -95,6 +104,6 @@
     ]
    }
   ],
-  "FileHash": "{93866C91-04D3-F3BE-C4AA-97B119A9E10B}"
+  "FileHash": "{9465CF7F-9046-CAF5-29BC-46B0766587D5}"
  }
 }

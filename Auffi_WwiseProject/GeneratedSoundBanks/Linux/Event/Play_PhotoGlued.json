@@ -1,0 +1,49 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Linux",
+  "BasePlatform": "Linux",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "3832254843",
+    "Type": "Event",
+    "GUID": "{160DFAEB-6C3C-4C6F-BFAC-FC1079731E58}",
+    "Language": "SFX",
+    "Hash": "{029B8247-A61B-DAEE-FE55-A8C33841F0CF}",
+    "ObjectPath": "Play_PhotoGlued",
+    "ShortName": "Play_PhotoGlued",
+    "Path": "Event/Play_PhotoGlued.bnk",
+    "Media": [
+     {
+      "Id": "187278333",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Ui_PhotoGluedIn.wav",
+      "Path": "Media/187278333.wem",
+      "CachePath": "60/{60211349-8612-E9B8-B015-A4E77D428024}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3832254843",
+      "Name": "Play_PhotoGlued",
+      "ObjectPath": "\\Events\\Default Work Unit\\Ui_Audio\\Play_PhotoGlued",
+      "GUID": "{160DFAEB-6C3C-4C6F-BFAC-FC1079731E58}",
+      "Color": "8",
+      "DurationType": "OneShot",
+      "DurationMin": "0.1345",
+      "DurationMax": "0.1345",
+      "MediaRefs": [
+       {
+        "Id": "187278333"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{368B0163-F186-0B92-8E24-EDBB26996DBC}"
+ }
+}

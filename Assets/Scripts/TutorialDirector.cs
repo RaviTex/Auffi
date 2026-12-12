@@ -32,6 +32,8 @@ public class TutorialDirector : MonoBehaviour
     [SerializeField, Range(0.1f, 1f)] private float triggerRadiusScale = 0.85f;
 
     private UIManager _ui;
+    private PlayerThoughtBubble _thoughtBubble;
+    private PutDownPivot _troughHintPivot;
     private string _activeDialogue;
     private Transform _activeDialogueAnchor;
     private float _activeDialogueRadius;
@@ -78,6 +80,12 @@ public class TutorialDirector : MonoBehaviour
             progression = FindFirstObjectByType<PhotoProgression>();
 
         _ui = UIManager.Instance;
+        if (player != null)
+            _thoughtBubble = player.GetComponent<PlayerThoughtBubble>();
+
+        _troughHintPivot = troughPivot;
+        if (_troughHintPivot == null && trough != null)
+            _troughHintPivot = trough.GetComponentInChildren<PutDownPivot>();
 
         if (troughPivot != null)
         {
@@ -91,6 +99,12 @@ public class TutorialDirector : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        if (_thoughtBubble != null)
+            _thoughtBubble.SetHint(PlayerThoughtBubble.Hint.None);
+    }
+
     private void OnDestroy()
     {
         if (troughPivot != null)
@@ -99,6 +113,9 @@ public class TutorialDirector : MonoBehaviour
 
     private void Update()
     {
+        if (_thoughtBubble != null)
+            _thoughtBubble.SetHint(GetBubbleHint());
+
         if (_ui == null)
             _ui = UIManager.Instance;
 
@@ -192,9 +209,7 @@ public class TutorialDirector : MonoBehaviour
 
         if (!_hiddenCowComplete && hiddenCow != null && !hiddenCow.HasBeenPhotographed)
         {
-            bool isHidden = visibility == null || visibility.VisibleAnimal != hiddenCow;
-
-            if (isHidden && IsNear(hiddenCow.transform, hiddenCowRadius))
+            if (IsNearHiddenCow())
             {
                 Begin("hidden_cow", hiddenCowDialogue,
                     conversationAnchor: hiddenCow.transform, conversationRadius: hiddenCowRadius);
@@ -206,6 +221,31 @@ public class TutorialDirector : MonoBehaviour
             bull != null && !bull.HasBeenPhotographed && IsNear(bull.transform, bullRadius))
             Begin("bull", bullDialogue,
                 conversationAnchor: bull.transform, conversationRadius: bullRadius);
+    }
+
+    private PlayerThoughtBubble.Hint GetBubbleHint()
+    {
+        if (player == null || player.CurrentItem == ItemType.Camera)
+            return PlayerThoughtBubble.Hint.None;
+
+        if (!_troughSolved && (_troughHintPivot == null || _troughHintPivot.IsInteractionAvailable) &&
+            IsNear(trough, troughRadius))
+            return PlayerThoughtBubble.Hint.Apples;
+
+        if (hiddenCow != null && !hiddenCow.HasBeenPhotographed && IsNearHiddenCow())
+            return PlayerThoughtBubble.Hint.Peek;
+
+        if (startingCow != null && !startingCow.HasBeenPhotographed && !player.IsHoldingItem &&
+            IsNear(startingCow.transform, firstCowRadius))
+            return PlayerThoughtBubble.Hint.Photo;
+
+        return PlayerThoughtBubble.Hint.None;
+    }
+
+    private bool IsNearHiddenCow()
+    {
+        return (visibility == null || visibility.VisibleAnimal != hiddenCow) &&
+               IsNear(hiddenCow.transform, hiddenCowRadius);
     }
 
     private void BeginAlbumPrompt()

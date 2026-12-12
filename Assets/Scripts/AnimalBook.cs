@@ -12,6 +12,8 @@ public class AnimalBook : MonoBehaviour
         public GameObject entryObject;
         [Tooltip("GameObject shown while this animal is still missing (before it has been photographed).")]
         public GameObject missingObject;
+        [Tooltip("Highlight shown on a newly added photo until the album has been viewed.")]
+        public GameObject unseenGlow;
     }
 
     public event Action<AnimalDefinition> AnimalUnlocked;
@@ -19,12 +21,13 @@ public class AnimalBook : MonoBehaviour
     [Tooltip("Panel shown and hidden with the book toggle. Leave empty to use this GameObject.")]
     [SerializeField] private GameObject panel;
     [SerializeField] private List<BookEntry> entries = new List<BookEntry>();
+    [SerializeField] private AlbumPresentation presentation;
 
     private readonly HashSet<string> _unlocked = new HashSet<string>();
 
     private GameObject Panel => panel != null ? panel : gameObject;
 
-    public bool IsOpen => Panel.activeSelf;
+    public bool IsOpen => presentation != null ? presentation.IsOpen : Panel.activeSelf;
 
     public bool IsUnlocked(AnimalDefinition definition)
     {
@@ -49,17 +52,39 @@ public class AnimalBook : MonoBehaviour
 
     public void Open()
     {
-        Panel.SetActive(true);
+        if (presentation != null)
+            presentation.SetOpen(true);
+        else
+            Panel.SetActive(true);
     }
 
     public void Close()
     {
-        Panel.SetActive(false);
+        bool wasOpen = IsOpen;
+        if (presentation != null)
+            presentation.SetOpen(false);
+        else
+            Panel.SetActive(false);
+
+        if (!wasOpen)
+            return;
+
+        foreach (BookEntry entry in entries)
+        {
+            if (entry.unseenGlow != null)
+                entry.unseenGlow.SetActive(false);
+        }
+
+        if (presentation != null)
+            presentation.SetUnseen(false);
     }
 
     public void Toggle()
     {
-        Panel.SetActive(!Panel.activeSelf);
+        if (IsOpen)
+            Close();
+        else
+            Open();
     }
 
     public bool Unlock(AnimalDefinition definition)
@@ -81,7 +106,14 @@ public class AnimalBook : MonoBehaviour
                 entry.missingObject.SetActive(false);
 
             if (firstUnlock)
+            {
+                if (entry.unseenGlow != null)
+                    entry.unseenGlow.SetActive(true);
+                if (presentation != null)
+                    presentation.SetUnseen(true);
+
                 AnimalUnlocked?.Invoke(definition);
+            }
 
             return true;
         }
