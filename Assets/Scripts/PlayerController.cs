@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -63,6 +64,10 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Animator state played while the camera is out and the player stands still.")]
     [SerializeField] private string cameraOutIdleStateName = "CameraOutIdle";
 
+    [Header("Photo Feedback")]
+    [SerializeField] private GameObject cameraFlash;
+    [SerializeField] private Transform cameraFlashOrigin;
+
     [Header("Player UI")]
     [SerializeField] private PhotoProgressRing photoRing;
 
@@ -80,6 +85,8 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public PlayerInventory inventory;
     
+    private const float CameraFlashDuration = 0.15f;
+    private const float CameraFlashViewOffset = 1.75f;
     private const int MaxInteractablesDetected = 8;
     private const string CameraOutTimeParameter = "CameraOutTime";
     private const string CameraStowWalkParameter = "CameraStowWalk";
@@ -105,6 +112,7 @@ public class PlayerController : MonoBehaviour
     private Vector3 _right;
 
     private bool _isWalking;
+    private Coroutine _cameraFlashPulse;
 
     public ItemType CurrentItem => inventory.CurrentItem;
     public bool HasApples => inventory.HasApples;
@@ -135,6 +143,8 @@ public class PlayerController : MonoBehaviour
 
     private void OnDisable()
     {
+        HideCameraFlash();
+
         if (_photoPhase != PhotoPhase.None)
             EndPhotoSequence();
         else if (photoRing != null)
@@ -589,10 +599,70 @@ public class PlayerController : MonoBehaviour
         if (animal == null)
             return;
 
+        if (cameraFlash != null && cameraFlashOrigin != null)
+        {
+            Vector3 aimPoint = animal.transform.position;
+            if (_visibility != null && _visibility.TryGetVisibleAnimal(out Animal visible, out Vector3 center) &&
+                visible == animal)
+                aimPoint = center;
+
+            HideCameraFlash();
+            _cameraFlashPulse = StartCoroutine(FlashCamera(aimPoint));
+        }
+
         animal.MarkPhotographed();
 
         if (animal.Definition != null && book != null)
             book.Unlock(animal.Definition);
         playPlayerHasTakenPhoto?.Post(gameObject);
+    }
+
+    private IEnumerator FlashCamera(Vector3 aimPoint)
+    {
+        Vector3 shutterPosition = cameraFlashOrigin.position;
+        Vector3 lensForward = cameraFlashOrigin.up;
+        Vector3 toTarget = aimPoint - shutterPosition;
+        Vector3 direction = toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized : lensForward;
+
+        // The prefab's pointed base sits at its pivot and the flare opens along local -Z.
+        Quaternion lensRotation = Quaternion.LookRotation(-lensForward, cameraFlashOrigin.forward);
+        Quaternion flashRotation = Quaternion.FromToRotation(lensForward, direction) * lensRotation;
+
+        Camera view = Camera.main;
+        float endTime = Time.realtimeSinceStartup + CameraFlashDuration;
+        cameraFlash.SetActive(true);
+
+        while (Time.realtimeSinceStartup < endTime)
+        {
+            Vector3 position = shutterPosition;
+            if (view != null)
+            {
+                Transform viewTransform = view.transform;
+                Vector3 towardView = view.orthographic
+                    ? -viewTransform.forward
+                    : (viewTransform.position - shutterPosition).normalized;
+
+                // Offset along the view ray so the player doesn't cover the flash in the game view.
+                position += towardView * CameraFlashViewOffset;
+            }
+
+            cameraFlash.transform.SetPositionAndRotation(position, flashRotation);
+            yield return null;
+        }
+
+        cameraFlash.SetActive(false);
+        _cameraFlashPulse = null;
+    }
+
+    private void HideCameraFlash()
+    {
+        if (_cameraFlashPulse != null)
+        {
+            StopCoroutine(_cameraFlashPulse);
+            _cameraFlashPulse = null;
+        }
+
+        if (cameraFlash != null)
+            cameraFlash.SetActive(false);
     }
 }

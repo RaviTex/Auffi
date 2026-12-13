@@ -5,6 +5,10 @@ public class AnimalTravel : MonoBehaviour
 {
     [Tooltip("Destination used by TravelToDestination(). Set this per animal in the editor.")] 
     [SerializeField] private Transform destination;
+    [Tooltip("Optional point the animal passes through before reaching its destination.")]
+    [SerializeField] private Transform waypoint;
+    [Tooltip("Face the destination's forward direction after reaching it.")]
+    [SerializeField] private bool faceDestinationForward;
 
     [SerializeField] private float moveSpeed = 2f;
 
@@ -42,17 +46,28 @@ public class AnimalTravel : MonoBehaviour
     }
 
     private Transform _target;
-    private Vector3 _desiredForward = Vector3.forward;
+    private Transform _nextTarget;
+    private Vector3 _travelForward;
+    private Vector3? _arrivalForward;
     private bool _cowBellsPlaying;
 
     private readonly List<Vector3> _footPoints = new List<Vector3>();
     private readonly List<FootContact> _footContacts = new List<FootContact>();
     private bool _feetInitialized;
+    private CowGrounding _cowGrounding;
 
     public bool IsTraveling => _target != null;
+    internal Vector3 DesiredForward => IsTraveling ? _travelForward : _arrivalForward ?? transform.forward;
 
     public void TravelToDestination()
     {
+        if (waypoint != null && destination != null)
+        {
+            TravelTo(waypoint);
+            _nextTarget = destination;
+            return;
+        }
+
         TravelTo(destination);
     }
 
@@ -65,60 +80,73 @@ public class AnimalTravel : MonoBehaviour
         }
 
         if (!IsTraveling)
+        {
+            _travelForward = transform.forward;
             StartCowBells();
+        }
 
         _target = target;
+        _nextTarget = null;
+        _arrivalForward = null;
     }
 
     public void Stop()
     {
         _target = null;
+        _nextTarget = null;
+        _arrivalForward = null;
         StopCowBells();
     }
 
     private void Update()
     {
         if (_target == null)
-        {
-            _desiredForward = transform.forward;
             return;
-        }
 
         Vector3 toTarget = _target.position - transform.position;
         toTarget.y = 0f;
         float distance = toTarget.magnitude;
-        float travel = moveSpeed * Time.deltaTime;
-
-        if (distance <= stopDistance)
+        float stopAt = _nextTarget != null ? 0f : stopDistance;
+        if (distance <= stopAt)
         {
-            _desiredForward = transform.forward;
-            Stop();
+            FinishLeg();
             return;
         }
 
-        Vector3 direction = toTarget / distance;
-        _desiredForward = direction;
+        _travelForward = toTarget / distance;
+        float remaining = distance - stopAt;
+        float step = Mathf.Min(moveSpeed * Time.deltaTime, remaining);
+        transform.position += _travelForward * step;
 
-        if (distance - travel <= stopDistance)
+        if (step >= remaining)
+            FinishLeg();
+    }
+
+    private void FinishLeg()
+    {
+        if (_nextTarget != null)
         {
-            Vector3 finalPosition = _target.position - direction * stopDistance;
-            finalPosition.y = transform.position.y;
-            transform.position = finalPosition;
-            Stop();
+            _target = _nextTarget;
+            _nextTarget = null;
             return;
         }
 
-        transform.position += direction * travel;
+        Vector3? arrivalForward = faceDestinationForward ? _target.forward : (Vector3?)null;
+        Stop();
+        _arrivalForward = arrivalForward;
     }
 
     private void Start()
     {
-        DetectFeet();
+        _cowGrounding = GetComponent<CowGrounding>();
+        if (_cowGrounding == null)
+            DetectFeet();
     }
 
     private void LateUpdate()
     {
-        LockToGround();
+        if (_cowGrounding == null || !_cowGrounding.isActiveAndEnabled)
+            LockToGround();
     }
 
     private void LockToGround()
@@ -151,7 +179,7 @@ public class AnimalTravel : MonoBehaviour
 
         groundNormal.Normalize();
 
-        Vector3 forward = Vector3.ProjectOnPlane(_desiredForward, groundNormal);
+        Vector3 forward = Vector3.ProjectOnPlane(DesiredForward, groundNormal);
         if (forward.sqrMagnitude < 0.0001f)
             forward = Vector3.ProjectOnPlane(transform.forward, groundNormal);
         if (forward.sqrMagnitude < 0.0001f)
@@ -191,7 +219,7 @@ public class AnimalTravel : MonoBehaviour
         position.y = hit.point.y + groundOffset;
         transform.position = position;
 
-        Vector3 forward = Vector3.ProjectOnPlane(_desiredForward, hit.normal);
+        Vector3 forward = Vector3.ProjectOnPlane(DesiredForward, hit.normal);
         if (forward.sqrMagnitude < 0.0001f)
             forward = Vector3.ProjectOnPlane(transform.forward, hit.normal);
         if (forward.sqrMagnitude < 0.0001f)
@@ -335,8 +363,7 @@ public class AnimalTravel : MonoBehaviour
 
     private void OnDisable()
     {
-        _target = null;
-        StopCowBells();
+        Stop();
     }
 
     private void StartCowBells()
