@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 8120677655359889595}
   - component: {fileID: 7440129109451484634}
   - component: {fileID: 629661661839446054}
-  - component: {fileID: 5957265172235831402}
   - component: {fileID: 2637841368006258020}
+  - component: {fileID: 6278677483158685678}
   m_Layer: 0
   m_Name: AppleTree
   m_TagString: Untagged
@@ -28,15 +28,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 130648063546412430}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.62874556, y: -0.32354134, z: -0.3235413, w: 0.6287456}
+  m_LocalRotation: {x: -0.6287459, y: -0.32354078, z: -0.32354078, w: 0.6287459}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 194.58, y: 194.58, z: 194.58}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6525104276621731539}
   - {fileID: 6944142701267981334}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: -54.459}
 --- !u!33 &7440129109451484634
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -94,8 +94,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5957265172235831402
-MeshCollider:
+--- !u!114 &2637841368006258020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130648063546412430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1756a8b7d45c5932f99d9c25dfd6fc83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WindSway
+  boundsMargin: 1
+--- !u!136 &6278677483158685678
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -112,23 +125,11 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2726277716269829465, guid: bde3d5d08522bcb4ab52affbd2c79123, type: 3}
---- !u!114 &2637841368006258020
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130648063546412430}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1756a8b7d45c5932f99d9c25dfd6fc83, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WindSway
-  boundsMargin: 1
+  serializedVersion: 2
+  m_Radius: 0.0016282087
+  m_Height: 0.027267836
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0.0013944312}
 --- !u!1 &2799889540087742627
 GameObject:
   m_ObjectHideFlags: 0
