@@ -139,6 +139,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Put Down Pivot
       objectReference: {fileID: 0}
+    - target: {fileID: 3470610993459732768, guid: fd9f5765ada930c669f301181b366b9b, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3248709
+      objectReference: {fileID: 0}
+    - target: {fileID: 3470610993459732768, guid: fd9f5765ada930c669f301181b366b9b, type: 3}
+      propertyPath: m_Color.g
+      value: 0.740566
+      objectReference: {fileID: 0}
+    - target: {fileID: 3470610993459732768, guid: fd9f5765ada930c669f301181b366b9b, type: 3}
+      propertyPath: m_Color.r
+      value: 0.45159552
+      objectReference: {fileID: 0}
     - target: {fileID: 5968107404493797042, guid: fd9f5765ada930c669f301181b366b9b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.009
