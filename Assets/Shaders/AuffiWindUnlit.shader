@@ -9,6 +9,8 @@ Shader "Auffi/Wind Unlit"
         _WindStart("Wind Start Height (Relative)", Range(0.0, 1.0)) = 0.0
         _WindEnd("Wind Full Height (Relative)", Range(0.0, 1.0)) = 1.0
         _WindAmount("Wind Amount", Range(0.0, 2.0)) = 1.0
+        [ToggleUI] _WindRigid("Rigid Wind Motion", Float) = 0.0
+        [HideInInspector] _WindAttachmentStrength("Leaf Attachment Wind Strength", Float) = -1.0
         [HideInInspector] _WindHeightOS("Wind Height Projection", Vector) = (0, 0, 0, 0)
         [HideInInspector] _WindOriginOS("Wind Plant Origin", Vector) = (0, 0, 0, 0)
 

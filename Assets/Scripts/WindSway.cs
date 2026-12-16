@@ -11,7 +11,9 @@ public class WindSway : MonoBehaviour
     [Tooltip("Extra world-space margin added to the renderer bounds.")]
     [SerializeField, Min(0f)] private float boundsMargin = 1f;
 
-    private void Awake()
+    private void Awake() => ApplyWind(padBounds: true);
+
+    internal void ApplyWind(bool padBounds)
     {
         Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
         Vector3 plantOrigin = transform.position;
@@ -49,6 +51,9 @@ public class WindSway : MonoBehaviour
                 target.SetPropertyBlock(properties);
             }
 
+            if (!padBounds)
+                continue;
+
             Vector3 scale = target.transform.lossyScale;
             Vector3 margin = new Vector3(
                 boundsMargin / Mathf.Max(Mathf.Abs(scale.x), 0.0001f),
@@ -58,6 +63,12 @@ public class WindSway : MonoBehaviour
             Bounds bounds = target.localBounds;
             bounds.extents += margin;
             target.localBounds = bounds;
+        }
+
+        foreach (CanopyWindAttachments canopy in GetComponentsInChildren<CanopyWindAttachments>(true))
+        {
+            if (canopy.enabled)
+                canopy.ApplyWind(properties);
         }
     }
 

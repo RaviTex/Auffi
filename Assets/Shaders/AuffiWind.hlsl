@@ -11,12 +11,8 @@ float _AuffiWindFrequency;
 float _AuffiWindGustStrength;
 float _AuffiWindGustFrequency;
 
-// Height runs from 0 at the plant's base to 1 at its top.
-float3 AuffiWindOffsetWS(float height, float3 originWS)
+float3 AuffiWindOffsetWS(float response, float3 originWS)
 {
-    float bend01 = saturate((height - _WindStart) / max(_WindEnd - _WindStart, 0.00001));
-    float bend = bend01 * bend01 * (3.0 - 2.0 * bend01);
-
     float2 directionXZ = _AuffiWindDirection.xz;
     float directionLength = length(directionXZ);
     float2 windDirection = directionLength > 0.0001 ? directionXZ / directionLength : float2(1.0, 0.0);
@@ -29,7 +25,7 @@ float3 AuffiWindOffsetWS(float height, float3 originWS)
     float gust = 1.0 - _AuffiWindGustStrength *
         (0.5 + 0.5 * sin(_Time.y * _AuffiWindGustFrequency + phase * 0.37));
 
-    float amount = _AuffiWindStrength * _AuffiWindBend * _WindAmount * gust * bend * sway;
+    float amount = _AuffiWindStrength * _AuffiWindBend * response * gust * sway;
 
     // The configured wind range adds a sideways component so plants visibly
     // sweep left/right across the wind direction as well as along it.
@@ -43,26 +39,39 @@ float3 AuffiWindOffsetWS(float height, float3 originWS)
     return offset;
 }
 
-void AuffiApplyWindOS(inout float3 positionOS)
+// Height runs from 0 at the plant's base to 1 at its top.
+float AuffiGetWindResponse(float3 positionOS, float hasPlantOrigin)
 {
-    float4 plantOrigin = AUFFI_WIND_RENDERER_PROP(_WindOriginOS);
-    float3 originWS = TransformObjectToWorld(plantOrigin.xyz);
+    // Rigid meshes sample wind at their pivot so every vertex gets the same offset.
+    float3 samplePositionOS = positionOS * (1.0 - _WindRigid);
     float height;
-    if (plantOrigin.w > 0.5)
+    if (hasPlantOrigin > 0.5)
     {
         float4 heightProjection = AUFFI_WIND_RENDERER_PROP(_WindHeightOS);
-        height = dot(heightProjection, float4(positionOS, 1.0));
+        height = dot(heightProjection, float4(samplePositionOS, 1.0));
     }
     else
     {
         // A standalone mesh uses its own renderer bounds.
-        float y = GetAbsolutePositionWS(TransformObjectToWorld(positionOS)).y;
+        float y = GetAbsolutePositionWS(TransformObjectToWorld(samplePositionOS)).y;
         float bottom = unity_RendererBounds_Min.y;
         float top = unity_RendererBounds_Max.y;
         height = (y - bottom) / max(top - bottom, 0.00001);
     }
 
-    float3 offsetWS = AuffiWindOffsetWS(saturate(height), originWS);
+    float bend = smoothstep(0.0, 1.0, (saturate(height) - _WindStart) / max(_WindEnd - _WindStart, 0.00001));
+    return bend * _WindAmount;
+}
+
+void AuffiApplyWindOS(inout float3 positionOS)
+{
+    float4 plantOrigin = AUFFI_WIND_RENDERER_PROP(_WindOriginOS);
+    float3 originWS = TransformObjectToWorld(plantOrigin.xyz);
+    float response = AUFFI_WIND_RENDERER_PROP(_WindAttachmentStrength);
+    if (response < 0.0)
+        response = AuffiGetWindResponse(positionOS, plantOrigin.w);
+
+    float3 offsetWS = AuffiWindOffsetWS(response, originWS);
     positionOS += TransformWorldToObjectDir(offsetWS, false);
 }
 
