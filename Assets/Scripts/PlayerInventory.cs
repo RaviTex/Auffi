@@ -25,6 +25,7 @@ public class PlayerInventory : MonoBehaviour
     private Vector3 _keyRestPosition;
     private float _pivotRestHeight;
     private bool _hasHoldingPivot;
+    private bool _isPouringApples;
 
     private void Awake()
     {
@@ -47,7 +48,8 @@ public class PlayerInventory : MonoBehaviour
         float verticalOffset = GetPivotHeight() - _pivotRestHeight;
 
         SetHoldingOffset(cameraSlotVisual, _cameraRestPosition, verticalOffset);
-        SetHoldingOffset(applesSlotVisual, _applesRestPosition, verticalOffset);
+        if (!_isPouringApples)
+            SetHoldingOffset(applesSlotVisual, _applesRestPosition, verticalOffset);
         SetHoldingOffset(keySlotVisual, _keyRestPosition, verticalOffset);
     }
 
@@ -55,6 +57,22 @@ public class PlayerInventory : MonoBehaviour
     {
         CurrentItem = item;
         RefreshSlotVisuals();
+    }
+
+    public Transform BeginApplePour()
+    {
+        if (!HasApples || applesSlotVisual == null)
+            return null;
+
+        _isPouringApples = true;
+        applesSlotVisual.transform.localPosition = _applesRestPosition;
+        return applesSlotVisual.transform;
+    }
+
+    public void EndApplePour()
+    {
+        _isPouringApples = false;
+        applesSlotVisual.transform.localPosition = _applesRestPosition;
     }
 
     private void RefreshSlotVisuals()
