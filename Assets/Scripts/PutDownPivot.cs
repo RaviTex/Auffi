@@ -22,6 +22,7 @@ public class PutDownPivot : Interactable
     [Tooltip("When enabled, only the first successful pick-up or put-down uses this pivot. " +
              "Failed attempts (empty-handed, wrong item, full hands) do not count.")]
     [SerializeField] private bool allowSingleInteraction;
+    [SerializeField] private TroughFillAnimation troughFill;
 
     [Header("Accepted Feedback")]
     [Tooltip("Show feedback when an interaction succeeds.")]
@@ -86,11 +87,16 @@ public class PutDownPivot : Interactable
         HideFeedback();
     }
 
-    public override bool IsInteractionAvailable => !allowSingleInteraction || !_interactionUsed;
+    public override bool IsInteractionAvailable =>
+        (troughFill == null || !troughFill.IsPlaying) && (!allowSingleInteraction || !_interactionUsed);
 
     public override void Interact(PlayerController player)
     {
         if (!IsInteractionAvailable)
+            return;
+
+        if (troughFill != null && _placedItem == ItemType.None && CanPutDown(player.CurrentItem) &&
+            player.TryBeginTroughFill(this, troughFill, placedVisual))
             return;
 
         bool succeeded = _placedItem != ItemType.None ? TryPickUp(player) : TryPutDown(player);
@@ -204,15 +210,31 @@ public class PutDownPivot : Interactable
     private bool TryPutDown(PlayerController player)
     {
         ItemType item = player.CurrentItem;
-        if (!item.CanPutDown() || !acceptedItems.Contains(item))
+        if (troughFill != null || !CanPutDown(item))
             return false;
 
+        PutDown(player, item);
+        return true;
+    }
+
+    private bool CanPutDown(ItemType item) => item.CanPutDown() && acceptedItems.Contains(item);
+
+    public void FinishTroughFill(PlayerController player)
+    {
+        if (allowSingleInteraction)
+            _interactionUsed = true;
+
+        PutDown(player, ItemType.Apples);
+        ShowFeedback(enableAcceptedFeedback, acceptedFeedbackSprite);
+    }
+
+    private void PutDown(PlayerController player, ItemType item)
+    {
         player.SetItem(ItemType.None);
         SetPlacedItem(item);
 
         onItemPutDown.Invoke(item);
         ItemPutDown?.Invoke(item);
-        return true;
     }
 
     private bool TryPickUp(PlayerController player)
