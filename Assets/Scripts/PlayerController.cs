@@ -543,7 +543,7 @@ public class PlayerController : MonoBehaviour
         Vector3 top = center + Vector3.up * halfHeight;
         Vector3 bottom = center - Vector3.up * halfHeight;
 
-        return Physics.OverlapCapsuleNonAlloc(top, bottom, _capsule.radius, results, ~0,
+        return Physics.OverlapCapsuleNonAlloc(top, bottom, _capsule.radius, results, Physics.DefaultRaycastLayers,
             QueryTriggerInteraction.Collide);
     }
 

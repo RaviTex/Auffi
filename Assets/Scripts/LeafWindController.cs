@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Applies the global WindManager wind to leaf particles and lets the player kick
-// grounded leaves back into the air. Attach this to a "Leaves Falling" object.
+// grounded leaves back into the air. Attach this to a leaf particle system.
 [DisallowMultipleComponent]
 [RequireComponent(typeof(ParticleSystem))]
 public class LeafWindController : MonoBehaviour
@@ -71,31 +71,28 @@ public class LeafWindController : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_particles == null || _windManager == null)
+        if (_particles == null || _particles.particleCount == 0)
             return;
 
         int capacity = Mathf.Max(1, _particles.main.maxParticles);
         if (_buffer == null || _buffer.Length < capacity)
             _buffer = new ParticleSystem.Particle[capacity];
 
-        if (_particles.particleCount == 0)
-            return;
-
         int count = _particles.GetParticles(_buffer);
         if (count <= 0)
             return;
 
         bool worldSpace = _particles.main.simulationSpace == ParticleSystemSimulationSpace.World;
-        Vector3 windDirectionWS = _windManager.GetCurrentWindDirection();
+        float strength = _windManager != null ? _windManager.WindStrength : 0f;
+        float windAccel = windAcceleration * strength;
+        Vector3 windDirectionWS = windAccel > 0f ? _windManager.GetCurrentWindDirection() : Vector3.forward;
         Vector3 windDirection = worldSpace
             ? windDirectionWS
             : _particles.transform.InverseTransformDirection(windDirectionWS);
 
-        float strength = _windManager.WindStrength;
-        float windAccel = windAcceleration * strength;
         float dt = Time.deltaTime;
         float now = Time.time;
-        float rangeFactor = Mathf.Clamp(_windManager.WindRange / 45f, 0f, 1.5f);
+        float rangeFactor = windAccel > 0f ? Mathf.Clamp(_windManager.WindRange / 45f, 0f, 1.5f) : 0f;
 
         Vector3 playerPositionWS = _player != null ? _player.position : Vector3.zero;
         Vector3 playerPosition = worldSpace
@@ -130,7 +127,7 @@ public class LeafWindController : MonoBehaviour
 
             // Collisions remove a leaf's velocity when it lands. Only steer moving
             // particles, otherwise the wind would slowly drag the whole pile away.
-            if (speedSqr > movingThresholdSqr)
+            if (windAccel > 0f && speedSqr > movingThresholdSqr)
             {
                 // Give every leaf its own lateral phase and amplitude so they do
                 // not all sweep left/right in lockstep.
