@@ -6,9 +6,11 @@ Shader "Auffi/Wind Unlit"
         [MainColor] _BaseColor("Color", Color) = (1, 1, 1, 1)
         _Cutoff("AlphaCutout", Range(0.0, 1.0)) = 0.5
 
-        _WindStart("Wind Start Height", Float) = 0.0
-        _WindEnd("Wind Full Height", Float) = 2.0
+        _WindStart("Wind Start Height (Relative)", Range(0.0, 1.0)) = 0.0
+        _WindEnd("Wind Full Height (Relative)", Range(0.0, 1.0)) = 1.0
         _WindAmount("Wind Amount", Range(0.0, 2.0)) = 1.0
+        [HideInInspector] _WindHeightOS("Wind Height Projection", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _WindOriginOS("Wind Plant Origin", Vector) = (0, 0, 0, 0)
 
         _Surface("__surface", Float) = 0.0
         _Blend("__mode", Float) = 0.0
@@ -39,6 +41,7 @@ Shader "Auffi/Wind Unlit"
             "IgnoreProjector" = "True"
             "UniversalMaterialType" = "Unlit"
             "RenderPipeline" = "UniversalPipeline"
+            "DisableBatching" = "True"
         }
         LOD 100
 

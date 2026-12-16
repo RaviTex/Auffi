@@ -11,13 +11,10 @@ float _AuffiWindFrequency;
 float _AuffiWindGustStrength;
 float _AuffiWindGustFrequency;
 
-// Returns the world-space offset for a vertex. Geometry below _WindStart (in metres
-// above the object's pivot) stays put, so trunks and bush bases do not slide around;
-// only the upper part of the plant bends.
-float3 AuffiWindOffsetWS(float3 positionWS, float3 originWS)
+// Height runs from 0 at the plant's base to 1 at its top.
+float3 AuffiWindOffsetWS(float height, float3 originWS)
 {
-    float height = max(positionWS.y - originWS.y, 0.0);
-    float bend01 = saturate((height - _WindStart) / max(_WindEnd - _WindStart, 0.001));
+    float bend01 = saturate((height - _WindStart) / max(_WindEnd - _WindStart, 0.00001));
     float bend = bend01 * bend01 * (3.0 - 2.0 * bend01);
 
     float2 directionXZ = _AuffiWindDirection.xz;
@@ -25,7 +22,7 @@ float3 AuffiWindOffsetWS(float3 positionWS, float3 originWS)
     float2 windDirection = directionLength > 0.0001 ? directionXZ / directionLength : float2(1.0, 0.0);
 
     // Offset the phase by the instance position so nearby plants do not sway in lockstep.
-    float phase = dot(originWS.xz, float2(0.1731, 0.3179));
+    float phase = dot(GetAbsolutePositionWS(originWS).xz, float2(0.1731, 0.3179));
     float time = _Time.y * _AuffiWindFrequency;
     float sway = sin(time + phase) * 0.65 + sin(time * 2.27 + phase * 1.7) * 0.35;
 
@@ -48,9 +45,24 @@ float3 AuffiWindOffsetWS(float3 positionWS, float3 originWS)
 
 void AuffiApplyWindOS(inout float3 positionOS)
 {
-    float3 positionWS = TransformObjectToWorld(positionOS);
-    float3 originWS = TransformObjectToWorld(float3(0.0, 0.0, 0.0));
-    float3 offsetWS = AuffiWindOffsetWS(positionWS, originWS);
+    float4 plantOrigin = AUFFI_WIND_RENDERER_PROP(_WindOriginOS);
+    float3 originWS = TransformObjectToWorld(plantOrigin.xyz);
+    float height;
+    if (plantOrigin.w > 0.5)
+    {
+        float4 heightProjection = AUFFI_WIND_RENDERER_PROP(_WindHeightOS);
+        height = dot(heightProjection, float4(positionOS, 1.0));
+    }
+    else
+    {
+        // A standalone mesh uses its own renderer bounds.
+        float y = GetAbsolutePositionWS(TransformObjectToWorld(positionOS)).y;
+        float bottom = unity_RendererBounds_Min.y;
+        float top = unity_RendererBounds_Max.y;
+        height = (y - bottom) / max(top - bottom, 0.00001);
+    }
+
+    float3 offsetWS = AuffiWindOffsetWS(saturate(height), originWS);
     positionOS += TransformWorldToObjectDir(offsetWS, false);
 }
 

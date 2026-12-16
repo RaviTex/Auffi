@@ -269,6 +269,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 130648062852292495, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+      propertyPath: m_Name
+      value: Apple Tree
+      objectReference: {fileID: 0}
     - target: {fileID: 2291565566878239374, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
       propertyPath: m_Name
       value: Area1_0.2
@@ -324,6 +328,22 @@ PrefabInstance:
     - target: {fileID: 5417731873800239805, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 7.436
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031760928524063207, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8874667950824674607, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.261
+      objectReference: {fileID: 0}
+    - target: {fileID: 8874667950824674607, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.121
+      objectReference: {fileID: 0}
+    - target: {fileID: 8874667950824674607, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.43
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2315,6 +2335,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1472302559}
     m_Modifications:
+    - target: {fileID: 3125670998127214192, guid: 5d85add5887e777f4aa0b5e45e566cd7, type: 3}
+      propertyPath: boundsMargin
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6216644987787348422, guid: 5d85add5887e777f4aa0b5e45e566cd7, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.3484576

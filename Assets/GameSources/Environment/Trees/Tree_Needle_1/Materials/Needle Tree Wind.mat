@@ -48,12 +48,14 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _WindAmount: 0.45
-    - _WindEnd: 0.6
-    - _WindStart: -0.3
+    - _WindEnd: 1
+    - _WindStart: 0
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _WindHeightOS: {r: 0, g: 0, b: 0, a: 0}
+    - _WindOriginOS: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

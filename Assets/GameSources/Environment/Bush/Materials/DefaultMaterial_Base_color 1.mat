@@ -48,8 +48,8 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _WindAmount: 1
-    - _WindEnd: 2
-    - _WindStart: 0
+    - _WindEnd: 1
+    - _WindStart: 0.04
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:

@@ -1,11 +1,10 @@
 #ifndef AUFFI_UNLIT_INPUT_INCLUDED
 #define AUFFI_UNLIT_INPUT_INCLUDED
 
+#define UNITY_INSTANCED_RENDERER_BOUNDS
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl"
 #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/DebugMipmapStreamingMacros.hlsl"
 
-// Copy of URP's UnlitInput.hlsl with the per-material wind height range added so the
-// shader stays SRP Batcher compatible.
 CBUFFER_START(UnityPerMaterial)
     float4 _BaseMap_ST;
     float4 _BaseMap_TexelSize;
@@ -15,8 +14,20 @@ CBUFFER_START(UnityPerMaterial)
     float _WindStart;
     float _WindEnd;
     float _WindAmount;
+    float4 _WindHeightOS;
+    float4 _WindOriginOS;
     UNITY_TEXTURE_STREAMING_DEBUG_VARS;
 CBUFFER_END
+
+#ifdef UNITY_INSTANCING_ENABLED
+UNITY_INSTANCING_BUFFER_START(AuffiWindPerRenderer)
+    UNITY_DEFINE_INSTANCED_PROP(float4, _WindHeightOS)
+    UNITY_DEFINE_INSTANCED_PROP(float4, _WindOriginOS)
+UNITY_INSTANCING_BUFFER_END(AuffiWindPerRenderer)
+#define AUFFI_WIND_RENDERER_PROP(name) UNITY_ACCESS_INSTANCED_PROP(AuffiWindPerRenderer, name)
+#else
+#define AUFFI_WIND_RENDERER_PROP(name) name
+#endif
 
 #ifdef UNITY_DOTS_INSTANCING_ENABLED
 UNITY_DOTS_INSTANCING_START(MaterialPropertyMetadata)

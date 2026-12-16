@@ -115,8 +115,8 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _WindAmount: 0.25
-    - _WindEnd: 1
-    - _WindStart: 0
+    - _WindEnd: 0.76
+    - _WindStart: 0.04
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
