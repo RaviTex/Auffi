@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,14 +20,15 @@ public sealed class PhotoProgressRing : MaskableGraphic
     private float _drainEndsAt;
     private bool _captured;
 
+    public event Action<float> ProgressChanged;
     public bool IsEmpty => _progress == 0f;
 
     public void Show(float progress, bool captured)
     {
         gameObject.SetActive(true);
-        _progress = Mathf.Clamp01(progress);
         _drainEndsAt = 0f;
         _captured = captured;
+        SetProgress(Mathf.Clamp01(progress));
         SetVerticesDirty();
     }
 
@@ -40,9 +42,16 @@ public sealed class PhotoProgressRing : MaskableGraphic
 
     public void Hide()
     {
-        _progress = 0f;
         _drainEndsAt = 0f;
+        SetProgress(0f);
         gameObject.SetActive(false);
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _drainEndsAt = 0f;
+        SetProgress(0f);
     }
 
     private void LateUpdate()
@@ -50,11 +59,20 @@ public sealed class PhotoProgressRing : MaskableGraphic
         if (_drainEndsAt <= 0f)
             return;
 
-        _progress = Mathf.Max(0f, (_drainEndsAt - Time.unscaledTime) / FullDrainDuration);
+        SetProgress(Mathf.Max(0f, (_drainEndsAt - Time.unscaledTime) / FullDrainDuration));
         if (IsEmpty)
             Hide();
         else
             SetVerticesDirty();
+    }
+
+    private void SetProgress(float progress)
+    {
+        if (_progress == progress)
+            return;
+
+        _progress = progress;
+        ProgressChanged?.Invoke(progress);
     }
 
     protected override void OnPopulateMesh(VertexHelper mesh)

@@ -141,6 +141,12 @@ public class PlayerController : MonoBehaviour
         _right = yawRotation * Vector3.right;
     }
 
+    private void OnEnable()
+    {
+        if (photoRing != null)
+            photoRing.ProgressChanged += UpdatePhotoZoom;
+    }
+
     private void OnDisable()
     {
         HideCameraFlash();
@@ -149,6 +155,9 @@ public class PlayerController : MonoBehaviour
             EndPhotoSequence();
         else if (photoRing != null)
             photoRing.Hide();
+
+        if (photoRing != null)
+            photoRing.ProgressChanged -= UpdatePhotoZoom;
 
         if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
             animator.SetFloat(CameraStowWalkParameter, 0f);
@@ -289,6 +298,12 @@ public class PlayerController : MonoBehaviour
         photoRing.Drain();
         if (inventory.CurrentItem == ItemType.Camera)
             inventory.SetItem(ItemType.None);
+    }
+
+    private void UpdatePhotoZoom(float progress)
+    {
+        if (cameraController != null)
+            cameraController.SetPhotoZoomProgress(progress);
     }
 
     private void EndPhotoSequence(bool hideRing = true)
