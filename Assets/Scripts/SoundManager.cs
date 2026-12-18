@@ -12,6 +12,8 @@ public sealed class SoundManager : ScriptableObject
     [Header("Camera")]
     [SerializeField] private AK.Wwise.Event photoIndicator;
     [SerializeField] private AK.Wwise.Event cameraShutter;
+    [SerializeField] private AK.Wwise.Event startPhotoFill;
+    [SerializeField] private AK.Wwise.Event stopPhotoFill;
     [SerializeField] private AK.Wwise.RTPC fillMeter;
 
     [Header("Album")]
@@ -44,6 +46,9 @@ public sealed class SoundManager : ScriptableObject
     public void PlayPhotoIndicator(GameObject emitter) => photoIndicator?.Post(emitter);
     public void PlayCameraShutter(GameObject emitter) => cameraShutter?.Post(emitter);
     public void SetFillMeter(GameObject emitter, float progress) => fillMeter?.SetValue(emitter, progress);
+
+    public void SetPhotoFillSound(GameObject emitter, bool playing) =>
+        (playing ? startPhotoFill : stopPhotoFill)?.Post(emitter);
 
     public void PlayOpenBook(GameObject emitter) => openBook?.Post(emitter);
     public void PlayCloseBook(GameObject emitter) => closeBook?.Post(emitter);

@@ -5228,6 +5228,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6525104276621731539}
     m_Modifications:
+    - target: {fileID: 2317350296457206523, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2719086296965784670, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3409137592842147589, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3426470280224560319, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3747101472624951762, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560978307503262588, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4772721713007895214, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5268,9 +5292,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5649771619124621159, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5968845356150093069, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6429191377229941473, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
       propertyPath: m_Name
       value: Canopy Apples
+      objectReference: {fileID: 0}
+    - target: {fileID: 6429191377229941473, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8796214276354899814, guid: 7953882df5d22cd6d98bc3f3da09a712, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

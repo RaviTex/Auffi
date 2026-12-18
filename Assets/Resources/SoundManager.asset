@@ -20,6 +20,14 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal:
     WwiseObjectReference: {fileID: 11400000, guid: 84f966c1cf4572b248a046f5d42c37da, type: 2}
+  startPhotoFill:
+    idInternal: 0
+    valueGuidInternal:
+    WwiseObjectReference: {fileID: 11400000, guid: 36d66d272f294e859a9ad433f91c8f9f, type: 2}
+  stopPhotoFill:
+    idInternal: 0
+    valueGuidInternal:
+    WwiseObjectReference: {fileID: 11400000, guid: b95c1e68b3c14143b5224e588cac1afc, type: 2}
   fillMeter:
     idInternal: 0
     valueGuidInternal:
@@ -87,9 +95,6 @@ MonoBehaviour:
   additionalEvents:
   - idInternal: 0
     valueGuidInternal:
-    WwiseObjectReference: {fileID: 11400000, guid: 36d66d272f294e859a9ad433f91c8f9f, type: 2}
-  - idInternal: 0
-    valueGuidInternal:
     WwiseObjectReference: {fileID: 11400000, guid: 2de9ffdcc9414aa685829b02e6f88354, type: 2}
   - idInternal: 0
     valueGuidInternal:
@@ -103,9 +108,6 @@ MonoBehaviour:
   - idInternal: 0
     valueGuidInternal:
     WwiseObjectReference: {fileID: 11400000, guid: e69bf318d19bfe1659d191cbf3c38c85, type: 2}
-  - idInternal: 0
-    valueGuidInternal:
-    WwiseObjectReference: {fileID: 11400000, guid: b95c1e68b3c14143b5224e588cac1afc, type: 2}
   - idInternal: 0
     valueGuidInternal:
     WwiseObjectReference: {fileID: 11400000, guid: a9a7985042a64f85824c8364d7862bbb, type: 2}

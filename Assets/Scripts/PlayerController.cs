@@ -98,6 +98,7 @@ public class PlayerController : MonoBehaviour
     private Animal _photoTarget;
     private PhotoPhase _photoPhase;
     private bool _ringShowsPhoto;
+    private bool _photoFillSoundPlaying;
     private RigidbodyConstraints _constraintsBeforePhoto;
     private PutDownPivot _troughPivot;
     private TroughFillAnimation _troughFill;
@@ -141,7 +142,7 @@ public class PlayerController : MonoBehaviour
     private void OnEnable()
     {
         if (photoRing != null)
-            photoRing.ProgressChanged += UpdatePhotoZoom;
+            photoRing.ProgressChanged += UpdatePhotoProgress;
     }
 
     private void OnDisable()
@@ -157,7 +158,7 @@ public class PlayerController : MonoBehaviour
             photoRing.Hide();
 
         if (photoRing != null)
-            photoRing.ProgressChanged -= UpdatePhotoZoom;
+            photoRing.ProgressChanged -= UpdatePhotoProgress;
 
         if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
             animator.SetFloat(CameraStowWalkParameter, 0f);
@@ -327,7 +328,9 @@ public class PlayerController : MonoBehaviour
         _rb.constraints = RigidbodyConstraints.FreezeAll;
 
         inventory.SetItem(ItemType.Camera);
-        SoundManager.Instance?.PlayPhotoIndicator(gameObject);
+        SoundManager sound = SoundManager.Instance;
+        sound?.SetFillMeter(gameObject, 0f);
+        sound?.PlayPhotoIndicator(gameObject);
         photoRing.Show(0f, false);
     }
 
@@ -376,15 +379,34 @@ public class PlayerController : MonoBehaviour
         _rb.constraints = _constraintsBeforePhoto;
         _photoPhase = PhotoPhase.Stowing;
         _photoTarget = null;
+        SetPhotoFillSound(false);
         photoRing.Drain();
         if (inventory.CurrentItem == ItemType.Camera)
             inventory.SetItem(ItemType.None);
     }
 
-    private void UpdatePhotoZoom(float progress)
+    private void UpdatePhotoProgress(float progress)
     {
-        if (_ringShowsPhoto && cameraController != null)
+        if (!_ringShowsPhoto)
+            return;
+
+        if (cameraController != null)
             cameraController.SetPhotoZoomProgress(progress);
+
+        SoundManager.Instance?.SetFillMeter(gameObject, progress);
+
+        bool isFilling = _photoPhase == PhotoPhase.Aiming && photoRing.isActiveAndEnabled &&
+                         progress > 0f && progress < 1f;
+        SetPhotoFillSound(isFilling);
+    }
+
+    private void SetPhotoFillSound(bool playing)
+    {
+        if (_photoFillSoundPlaying == playing)
+            return;
+
+        _photoFillSoundPlaying = playing;
+        SoundManager.Instance?.SetPhotoFillSound(gameObject, playing);
     }
 
     private void EndPhotoSequence(bool hideRing = true)
@@ -393,6 +415,7 @@ public class PlayerController : MonoBehaviour
             _rb.constraints = _constraintsBeforePhoto;
         _photoPhase = PhotoPhase.None;
         _photoTarget = null;
+        SetPhotoFillSound(false);
         if (hideRing && photoRing != null)
             photoRing.Hide();
         if (inventory.CurrentItem == ItemType.Camera)
