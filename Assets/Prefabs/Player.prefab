@@ -6539,6 +6539,7 @@ GameObject:
   - component: {fileID: 6400000000000000003}
   - component: {fileID: 814980737689430715}
   - component: {fileID: 5947411026231527402}
+  - component: {fileID: 2107291799908577577}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -6801,6 +6802,22 @@ MonoBehaviour:
   applesBubble: {fileID: 3534800834160544002}
   unlockBubble: {fileID: 7179169036709380420}
   photoRing: {fileID: 8208515778232509381}
+--- !u!114 &2107291799908577577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6875525566347678290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c6e87d83392b954fbb2237e307c6c58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AK.Wwise.Unity.MonoBehaviour::AkAudioListener
+  isDefaultListener: 1
+  bOverrideScalingFactor: 0
+  scalingFactor: -1
+  listenerId: 0
 --- !u!1 &7221391958226572048
 GameObject:
   m_ObjectHideFlags: 0
