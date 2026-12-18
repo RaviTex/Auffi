@@ -6540,6 +6540,7 @@ GameObject:
   - component: {fileID: 814980737689430715}
   - component: {fileID: 5947411026231527402}
   - component: {fileID: 2107291799908577577}
+  - component: {fileID: 8734593208476501231}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -8298,3 +8299,18 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7647596687013427742, guid: 5cc9d301841bdac43a92225342d01437, type: 3}
   m_PrefabInstance: {fileID: 5148493559141304090}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8734593208476501231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6875525566347678290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 567bdda22bd04db68b29d57c49b5254a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GrassInteraction
+  playerRadius: 0.9
+  leavesPerPile: 4
+  leafHeight: 0.35

@@ -118,6 +118,17 @@ public class LeafWindController : MonoBehaviour
         float kickThresholdSqr = kickSpeedThreshold * kickSpeedThreshold;
         float movingThresholdSqr = movingSpeedThreshold * movingSpeedThreshold;
         int kicksThisFrame = 0;
+        GrassInteraction grass = GrassInteraction.Collector;
+        bool collectLeaves = grass != null;
+        Matrix4x4 toWorld = Matrix4x4.identity;
+        if (collectLeaves && !worldSpace)
+        {
+            var main = _particles.main;
+            Transform space = main.simulationSpace == ParticleSystemSimulationSpace.Custom
+                ? main.customSimulationSpace : transform;
+            if (space != null)
+                toWorld = space.localToWorldMatrix;
+        }
 
         for (int i = 0; i < count; i++)
         {
@@ -184,6 +195,9 @@ public class LeafWindController : MonoBehaviour
                     kicksThisFrame++;
                 }
             }
+
+            if (collectLeaves)
+                grass.AddLeaf(worldSpace ? particle.position : toWorld.MultiplyPoint3x4(particle.position));
 
             _buffer[i] = particle;
         }
