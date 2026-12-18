@@ -71,18 +71,6 @@ public class PlayerController : MonoBehaviour
     [Header("Player UI")]
     [SerializeField] private PhotoProgressRing photoRing;
 
-    [Header("Audio")] [SerializeField] private AK.Wwise.Event playPlayerCanTakePhoto;
-    [SerializeField] private AK.Wwise.Event playPlayerHasTakenPhoto;
-    [SerializeField] private AK.Wwise.Event playPlayerWalking;
-    [SerializeField] private AK.Wwise.Event stopPlayerWalking;
-    [SerializeField] private AK.Wwise.Event playOpenBook;
-    [SerializeField] private AK.Wwise.Event playCloseBook;
-    [SerializeField] private AK.Wwise.Event pickupSound;
-    [Tooltip("Switch set before the pickup sound when the item is special, like the key.")]
-    [SerializeField] private AK.Wwise.Switch specialItemSwitch;
-    [Tooltip("Switch set before the pickup sound when the item is a regular item.")]
-    [SerializeField] private AK.Wwise.Switch regularItemSwitch;
-
     [HideInInspector] public PlayerInventory inventory;
     
     private const float CameraFlashDuration = 0.15f;
@@ -339,7 +327,7 @@ public class PlayerController : MonoBehaviour
         _rb.constraints = RigidbodyConstraints.FreezeAll;
 
         inventory.SetItem(ItemType.Camera);
-        playPlayerCanTakePhoto?.Post(gameObject);
+        SoundManager.Instance?.PlayPhotoIndicator(gameObject);
         photoRing.Show(0f, false);
     }
 
@@ -435,7 +423,7 @@ public class PlayerController : MonoBehaviour
                 if (openAlbumAction.action.WasPressedThisFrame())
                 {
                     ui.OpenBookFromDialogue();
-                    playOpenBook?.Post(gameObject);
+                    SoundManager.Instance?.PlayOpenBook(gameObject);
                 }
 
                 return true;
@@ -460,7 +448,7 @@ public class PlayerController : MonoBehaviour
             if (openAlbumAction.action.WasPressedThisFrame() || escAction.action.WasPressedThisFrame())
             {
                 ui.CloseBook();
-                playCloseBook?.Post(gameObject);
+                SoundManager.Instance?.PlayCloseBook(gameObject);
             }
 
             return true;
@@ -472,7 +460,7 @@ public class PlayerController : MonoBehaviour
         if (openAlbumAction.action.WasPressedThisFrame())
         {
             ui.OpenBook();
-            playOpenBook?.Post(gameObject);
+            SoundManager.Instance?.PlayOpenBook(gameObject);
             return true;
         }
 
@@ -544,10 +532,7 @@ public class PlayerController : MonoBehaviour
             return;
 
         _isWalking = walking;
-        if (walking)
-            playPlayerWalking?.Post(gameObject);
-        else
-            stopPlayerWalking?.Post(gameObject);
+        SoundManager.Instance?.SetWalking(gameObject, walking);
     }
 
     private bool CheckGrounded(out Vector3 groundNormal)
@@ -697,9 +682,7 @@ public class PlayerController : MonoBehaviour
 
     public void PlayItemPickupSound(ItemType item)
     {
-        AK.Wwise.Switch itemSwitch = item.IsSpecial() ? specialItemSwitch : regularItemSwitch;
-        itemSwitch?.SetValue(gameObject);
-        pickupSound?.Post(gameObject);
+        SoundManager.Instance?.PlayPickup(gameObject, item.IsSpecial());
     }
 
     private void TakePhoto(Animal animal)
@@ -722,7 +705,7 @@ public class PlayerController : MonoBehaviour
 
         if (animal.Definition != null && book != null)
             book.Unlock(animal.Definition);
-        playPlayerHasTakenPhoto?.Post(gameObject);
+        SoundManager.Instance?.PlayCameraShutter(gameObject);
     }
 
     private IEnumerator FlashCamera(Vector3 aimPoint)

@@ -9203,14 +9203,7 @@ MonoBehaviour:
   groundRotationLerpSpeed: 8
   footHeightFraction: 0.1
   footMergeFraction: 0.05
-  playCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ea0297a040a73c111a73ab8328c7b726, type: 2}
-  stopCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d2c1020915ff671dbbc58ecf3d3149be, type: 2}
+  playTravelBells: 1
 --- !u!1 &1027894308
 GameObject:
   m_ObjectHideFlags: 0
@@ -10657,10 +10650,7 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: c1750150fa7f2a57083293ac97fa280a, type: 2}
   outlineColor: {r: 0.9882353, g: 1, b: 0.6313726, a: 1}
   outlineWidth: 0.075
-  playCowMooing:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d22badc859a01a9ae9d3dd1b9becdba0, type: 2}
+  playMooing: 1
   hasBeenPhotograph:
     m_PersistentCalls:
       m_Calls: []
@@ -48349,14 +48339,7 @@ MonoBehaviour:
   groundRotationLerpSpeed: 8
   footHeightFraction: 0.1
   footMergeFraction: 0.05
-  playCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ea0297a040a73c111a73ab8328c7b726, type: 2}
-  stopCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d2c1020915ff671dbbc58ecf3d3149be, type: 2}
+  playTravelBells: 1
 --- !u!1 &400611405093826997
 GameObject:
   m_ObjectHideFlags: 0
@@ -54873,14 +54856,7 @@ MonoBehaviour:
   groundRotationLerpSpeed: 8
   footHeightFraction: 0.1
   footMergeFraction: 0.05
-  playCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ea0297a040a73c111a73ab8328c7b726, type: 2}
-  stopCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d2c1020915ff671dbbc58ecf3d3149be, type: 2}
+  playTravelBells: 1
 --- !u!4 &685786774665503687
 Transform:
   m_ObjectHideFlags: 0
@@ -72430,10 +72406,7 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: 4982a91761e5c1c3e84534568f495c95, type: 2}
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   outlineWidth: 0.03
-  playCowMooing:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d22badc859a01a9ae9d3dd1b9becdba0, type: 2}
+  playMooing: 1
   hasBeenPhotograph:
     m_PersistentCalls:
       m_Calls:
@@ -167626,10 +167599,7 @@ MonoBehaviour:
   openSpeed: 90
   openDirection: 1
   lockObject: {fileID: 5231712113852822402}
-  gateOpened:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 5b5e487e5a6b14229b0219fa58ed6f65, type: 2}
+  playOpeningSound: 1
 --- !u!23 &3423903371430297210
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -174838,10 +174808,7 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: 93dae43ca14714ed8bfb26f2c7bb42b5, type: 2}
   outlineColor: {r: 0.9882353, g: 1, b: 0.6313726, a: 1}
   outlineWidth: 0.075
-  playCowMooing:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d22badc859a01a9ae9d3dd1b9becdba0, type: 2}
+  playMooing: 1
   hasBeenPhotograph:
     m_PersistentCalls:
       m_Calls: []
@@ -318078,10 +318045,7 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: 4a44e9dc0f2df600c9dc93d9afd6414f, type: 2}
   outlineColor: {r: 0.9882353, g: 1, b: 0.6313726, a: 1}
   outlineWidth: 0.075
-  playCowMooing:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d22badc859a01a9ae9d3dd1b9becdba0, type: 2}
+  playMooing: 1
   hasBeenPhotograph:
     m_PersistentCalls:
       m_Calls: []
@@ -324814,10 +324778,7 @@ MonoBehaviour:
   definition: {fileID: 11400000, guid: 6e2164621ab7ab2fe9453b272b65f9aa, type: 2}
   outlineColor: {r: 0.9882353, g: 1, b: 0.6313726, a: 1}
   outlineWidth: 0.075
-  playCowMooing:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d22badc859a01a9ae9d3dd1b9becdba0, type: 2}
+  playMooing: 1
   hasBeenPhotograph:
     m_PersistentCalls:
       m_Calls: []

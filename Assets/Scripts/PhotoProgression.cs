@@ -17,8 +17,6 @@ public class PhotoProgression : MonoBehaviour
     [SerializeField] private AnimalDefinition rewardAnimal;
     [SerializeField] private ItemType rewardItem = ItemType.Key;
 
-    [Header("Sounds")] [SerializeField] private AK.Wwise.Event rewardAchievedSound;
-
     public bool HasRevealed => _revealed;
     public event Action Revealed;
 
@@ -43,7 +41,7 @@ public class PhotoProgression : MonoBehaviour
             if (player != null)
             {
                 player.SetItem(rewardItem);
-                rewardAchievedSound?.Post(gameObject);
+                SoundManager.Instance?.PlayRewardAchieved(gameObject);
             }
             return;
         }

@@ -20,9 +20,9 @@ public class Animal : MonoBehaviour
     [Range(0.001f, 0.2f)]
     [SerializeField] private float outlineWidth = 0.03f;
 
-    [Header("Audio")] 
-    [SerializeField] private AK.Wwise.Event playCowMooing;
-    
+    [Header("Audio")]
+    [SerializeField] private bool playMooing;
+
     [Header("Fired when animal gets photographed")]
     [SerializeField] private HasBeenPhotograph hasBeenPhotograph = new HasBeenPhotograph();
     
@@ -83,7 +83,8 @@ public class Animal : MonoBehaviour
         _mooingTimer += Time.deltaTime;
         if (_mooingTimer >= _timeToMoo)
         {
-            playCowMooing?.Post(gameObject);
+            if (playMooing)
+                SoundManager.Instance?.PlayCowMoo(gameObject);
             _mooingTimer = 0f;
             _timeToMoo = Random.Range(15, 60);
         }

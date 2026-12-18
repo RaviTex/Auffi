@@ -35,9 +35,8 @@ public class AnimalTravel : MonoBehaviour
     [Range(0.001f, 0.25f)]
     [SerializeField] private float footMergeFraction = 0.05f;
 
-    [Header("Audio")] 
-    [SerializeField] private AK.Wwise.Event playCowBells;
-    [SerializeField] private AK.Wwise.Event stopCowBells;
+    [Header("Audio")]
+    [SerializeField] private bool playTravelBells;
 
     private struct FootContact
     {
@@ -368,18 +367,18 @@ public class AnimalTravel : MonoBehaviour
 
     private void StartCowBells()
     {
-        if (_cowBellsPlaying || playCowBells == null)
+        if (_cowBellsPlaying || !playTravelBells)
             return;
 
-        _cowBellsPlaying = true; 
-        playCowBells.Post(gameObject);
+        _cowBellsPlaying = true;
+        SoundManager.Instance?.SetCowBells(gameObject, true);
     }
 
     private void StopCowBells()
     {
-        if (!_cowBellsPlaying || stopCowBells == null)
+        if (!_cowBellsPlaying)
             return;
         _cowBellsPlaying = false;
-        stopCowBells.Post(gameObject);
+        SoundManager.Instance?.SetCowBells(gameObject, false);
     }
 }

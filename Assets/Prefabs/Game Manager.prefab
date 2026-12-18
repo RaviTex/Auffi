@@ -71,10 +71,6 @@ MonoBehaviour:
         m_CallState: 2
   rewardAnimal: {fileID: 11400000, guid: 4982a91761e5c1c3e84534568f495c95, type: 2}
   rewardItem: 3
-  rewardAchievedSound:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 0}
 --- !u!114 &2496969326303290310
 MonoBehaviour:
   m_ObjectHideFlags: 0

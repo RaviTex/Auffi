@@ -145,10 +145,7 @@ MonoBehaviour:
   openSpeed: 90
   openDirection: 1
   lockObject: {fileID: 5521449960235290554}
-  gateOpened:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 5b5e487e5a6b14229b0219fa58ed6f65, type: 2}
+  playOpeningSound: 1
 --- !u!65 &6983891077753726086
 BoxCollider:
   m_ObjectHideFlags: 0

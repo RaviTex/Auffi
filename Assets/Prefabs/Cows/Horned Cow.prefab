@@ -992,11 +992,4 @@ MonoBehaviour:
   groundRotationLerpSpeed: 8
   footHeightFraction: 0.1
   footMergeFraction: 0.05
-  playCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ea0297a040a73c111a73ab8328c7b726, type: 2}
-  stopCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d2c1020915ff671dbbc58ecf3d3149be, type: 2}
+  playTravelBells: 1

@@ -2332,6 +2332,7 @@ MonoBehaviour:
     missingObject: {fileID: 2213215273868716229}
     unseenGlow: {fileID: 3147139581416950581}
   presentation: {fileID: 5969908985516368942}
+  newPhotoScale: 1.08
 --- !u!114 &5478729579231943305
 MonoBehaviour:
   m_ObjectHideFlags: 0

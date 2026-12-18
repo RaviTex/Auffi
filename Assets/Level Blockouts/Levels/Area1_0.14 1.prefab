@@ -13697,14 +13697,7 @@ MonoBehaviour:
   groundRotationLerpSpeed: 8
   footHeightFraction: 0.1
   footMergeFraction: 0.05
-  playCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ea0297a040a73c111a73ab8328c7b726, type: 2}
-  stopCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d2c1020915ff671dbbc58ecf3d3149be, type: 2}
+  playTravelBells: 1
 --- !u!1001 &2174573700509656499
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18083,14 +18076,7 @@ MonoBehaviour:
   groundRotationLerpSpeed: 8
   footHeightFraction: 0.1
   footMergeFraction: 0.05
-  playCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ea0297a040a73c111a73ab8328c7b726, type: 2}
-  stopCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d2c1020915ff671dbbc58ecf3d3149be, type: 2}
+  playTravelBells: 1
 --- !u!1001 &3702077978427348898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20912,14 +20898,7 @@ MonoBehaviour:
   groundRotationLerpSpeed: 8
   footHeightFraction: 0.1
   footMergeFraction: 0.05
-  playCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: ea0297a040a73c111a73ab8328c7b726, type: 2}
-  stopCowBells:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d2c1020915ff671dbbc58ecf3d3149be, type: 2}
+  playTravelBells: 1
 --- !u!4 &7493944060771767065 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3219224613947397814, guid: 6b66e37e507d50df197478adc1074ec8, type: 3}

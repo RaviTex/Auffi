@@ -14,6 +14,30 @@ public class AnimalBook : MonoBehaviour
         public GameObject missingObject;
         [Tooltip("Highlight shown on a newly added photo until the album has been viewed.")]
         public GameObject unseenGlow;
+
+        private Vector3 _originalScale;
+
+        public void Highlight(float scale)
+        {
+            if (entryObject != null)
+            {
+                Transform photo = entryObject.transform;
+                _originalScale = photo.localScale;
+                photo.localScale = _originalScale * scale;
+            }
+
+            if (unseenGlow != null)
+                unseenGlow.SetActive(true);
+        }
+
+        public void ClearHighlight()
+        {
+            if (entryObject != null)
+                entryObject.transform.localScale = _originalScale;
+
+            if (unseenGlow != null)
+                unseenGlow.SetActive(false);
+        }
     }
 
     public event Action<AnimalDefinition> AnimalUnlocked;
@@ -22,8 +46,10 @@ public class AnimalBook : MonoBehaviour
     [SerializeField] private GameObject panel;
     [SerializeField] private List<BookEntry> entries = new List<BookEntry>();
     [SerializeField] private AlbumPresentation presentation;
+    [SerializeField, Range(1f, 1.2f)] private float newPhotoScale = 1.08f;
 
     private readonly HashSet<string> _unlocked = new HashSet<string>();
+    private readonly List<BookEntry> _unseenEntries = new List<BookEntry>();
 
     private GameObject Panel => panel != null ? panel : gameObject;
 
@@ -52,10 +78,16 @@ public class AnimalBook : MonoBehaviour
 
     public void Open()
     {
+        if (IsOpen)
+            return;
+
         if (presentation != null)
             presentation.SetOpen(true);
         else
             Panel.SetActive(true);
+
+        if (_unseenEntries.Count > 0)
+            SoundManager.Instance?.PlayPhotoCollected(gameObject);
     }
 
     public void Close()
@@ -69,11 +101,10 @@ public class AnimalBook : MonoBehaviour
         if (!wasOpen)
             return;
 
-        foreach (BookEntry entry in entries)
-        {
-            if (entry.unseenGlow != null)
-                entry.unseenGlow.SetActive(false);
-        }
+        foreach (BookEntry entry in _unseenEntries)
+            entry.ClearHighlight();
+
+        _unseenEntries.Clear();
 
         if (presentation != null)
             presentation.SetUnseen(false);
@@ -107,8 +138,8 @@ public class AnimalBook : MonoBehaviour
 
             if (firstUnlock)
             {
-                if (entry.unseenGlow != null)
-                    entry.unseenGlow.SetActive(true);
+                _unseenEntries.Add(entry);
+                entry.Highlight(newPhotoScale);
                 if (presentation != null)
                     presentation.SetUnseen(true);
 

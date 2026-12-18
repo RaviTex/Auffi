@@ -1802,10 +1802,7 @@ MonoBehaviour:
   definition: {fileID: 0}
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   outlineWidth: 0.03
-  playCowMooing:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: d22badc859a01a9ae9d3dd1b9becdba0, type: 2}
+  playMooing: 1
   hasBeenPhotograph:
     m_PersistentCalls:
       m_Calls: []

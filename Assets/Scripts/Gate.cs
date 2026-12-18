@@ -13,7 +13,7 @@ public class Gate : Interactable
     [Tooltip("Optional lock that drops to the ground as soon as the gate is interacted with.")]
     [SerializeField] private Transform lockObject;
 
-    [SerializeField] private AK.Wwise.Event gateOpened;
+    [SerializeField] private bool playOpeningSound;
 
     enum OpenDirection
     {
@@ -48,7 +48,8 @@ public class Gate : Interactable
 
         _isOpen = true;
         player.SetItem(ItemType.None);
-        gateOpened?.Post(gameObject);
+        if (playOpeningSound)
+            SoundManager.Instance?.PlayGateOpened(gameObject);
 
         if (lockObject != null)
             DropLock();
