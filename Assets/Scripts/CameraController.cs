@@ -36,6 +36,10 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float sizeLerpSpeed;
     [SerializeField] private float sizeSnapDistance;
 
+    [Header("Photo Zoom")]
+    [Tooltip("Fraction by which the view narrows when the photo progress ring is full. 0.06 is 6% and 0 disables the zoom.")]
+    [SerializeField, Range(0f, 0.95f)] private float photoZoomAmount = 0.06f;
+
     [Header("Camera rotate into up down player velocity")]
     [SerializeField] private float minXRotation;
     [SerializeField] private float maxXRotation;
@@ -61,7 +65,8 @@ public class CameraController : MonoBehaviour
     private Rigidbody _playerRb;
     private Camera _camera;
 
-    private float _desiredSize;
+    private float _unzoomedSize;
+    private float _photoZoomProgress;
     private float _currentPitch;
     private float _currentPeakAngle;
 
@@ -87,6 +92,18 @@ public class CameraController : MonoBehaviour
         set => distance = Mathf.Max(MinDistance, value);
     }
 
+    public void SetPhotoZoomProgress(float progress)
+    {
+        if (_camera == null || !_camera.orthographic || !isActiveAndEnabled)
+            return;
+
+        if (_photoZoomProgress == 0f)
+            _unzoomedSize = _camera.orthographicSize;
+
+        _photoZoomProgress = Mathf.Clamp01(progress);
+        ApplyCameraSize();
+    }
+
     private void OnValidate()
     {
         pitch = Mathf.Clamp(pitch, MinPitch, MaxPitch);
@@ -109,6 +126,15 @@ public class CameraController : MonoBehaviour
         Cursor.visible = isCursorVisible;
     }
 
+    private void OnDisable()
+    {
+        if (_camera == null || _photoZoomProgress == 0f)
+            return;
+
+        _photoZoomProgress = 0f;
+        ApplyCameraSize();
+    }
+
     private void Update()
     {
         UpdatePeak();
@@ -119,13 +145,20 @@ public class CameraController : MonoBehaviour
         {
             float t = Mathf.InverseLerp(0f, 8f, _playerRb.linearVelocity.magnitude);
             float curvedT = Mathf.Pow(t, exponent);
-            _desiredSize = Mathf.Lerp(minSize, maxSize, curvedT);
+            float desiredSize = Mathf.Lerp(minSize, maxSize, curvedT);
 
-            float sizeDiff = Mathf.Abs(_desiredSize - _camera.orthographicSize);
-            _camera.orthographicSize = sizeDiff > sizeSnapDistance
-                ? Mathf.Lerp(_camera.orthographicSize, _desiredSize, Time.deltaTime * sizeLerpSpeed)
-                : _desiredSize;
+            float currentSize = _photoZoomProgress > 0f ? _unzoomedSize : _camera.orthographicSize;
+            float sizeDiff = Mathf.Abs(desiredSize - currentSize);
+            _unzoomedSize = sizeDiff > sizeSnapDistance
+                ? Mathf.Lerp(currentSize, desiredSize, Time.deltaTime * sizeLerpSpeed)
+                : desiredSize;
+            ApplyCameraSize();
         }
+    }
+
+    private void ApplyCameraSize()
+    {
+        _camera.orthographicSize = _unzoomedSize * (1f - photoZoomAmount * _photoZoomProgress);
     }
 
     // The pivot trails the player, which is what makes the camera follow smoothly.

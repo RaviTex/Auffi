@@ -11,7 +11,7 @@
     "GUID": "{F8CE760F-79D5-4B65-85AE-800D278E54CB}",
     "Color": "13",
     "Language": "SFX",
-    "Hash": "{F1D0775D-6019-6E2E-2E6F-FAF8FAB78ED9}",
+    "Hash": "{36575A97-DF55-4287-B958-0EDF75ED334A}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Auffi_MainSoundbank",
     "ShortName": "Auffi_MainSoundbank",
     "Path": "Auffi_MainSoundbank.bnk",
@@ -207,8 +207,8 @@
       "GUID": "{100B7577-B595-49A6-AC21-58C0D239E9B4}",
       "Color": "3",
       "DurationType": "OneShot",
-      "DurationMin": "3.0267024",
-      "DurationMax": "3.3694735",
+      "DurationMin": "2.5655775",
+      "DurationMax": "2.9083486",
       "MediaRefs": [
        {
         "Id": "376936524"
@@ -221,9 +221,6 @@
        },
        {
         "Id": "726661494"
-       },
-       {
-        "Id": "799763590"
        },
        {
         "Id": "812924666"
@@ -272,7 +269,7 @@
       "ObjectPath": "\\Events\\Default Work Unit\\SFX_Audio\\Play_CowMoo",
       "GUID": "{5E2F8302-DE45-432F-B455-74FCE749CDE8}",
       "Color": "2",
-      "MaxAttenuation": "100",
+      "MaxAttenuation": "64",
       "DurationType": "OneShot",
       "DurationMin": "1.1908594",
       "DurationMax": "1.9828088",
@@ -350,6 +347,21 @@
       ]
      },
      {
+      "Id": "3848401890",
+      "Name": "Play_PutCameraAway",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Play_PutCameraAway",
+      "GUID": "{B07DBE00-F2A0-4158-B79A-9A9457451A82}",
+      "Color": "3",
+      "DurationType": "OneShot",
+      "DurationMin": "0.461125",
+      "DurationMax": "0.461125",
+      "MediaRefs": [
+       {
+        "Id": "799763590"
+       }
+      ]
+     },
+     {
       "Id": "2312064978",
       "Name": "Play_WalkingLoop_Meadows",
       "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Play_WalkingLoop_Meadows",
@@ -418,6 +430,6 @@
     ]
    }
   ],
-  "FileHash": "{D4105EF3-18F2-E936-F7E0-07D905BFFEB3}"
+  "FileHash": "{31F75179-FBB5-7861-C6C7-C22C761FC8BB}"
  }
 }

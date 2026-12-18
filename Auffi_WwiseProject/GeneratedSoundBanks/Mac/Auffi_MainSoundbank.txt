@@ -11,6 +11,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	2312064978	Play_WalkingLoop_Meadows			\Default Work Unit\Player_Audio\Play_WalkingLoop_Meadows	
 	3666405554	Play_MeadowsAtmos			\Default Work Unit\Atmosphere_Audio\Play_MeadowsAtmos	
 	3774287820	Stop_MeadowsAtmos			\Default Work Unit\Atmosphere_Audio\Stop_MeadowsAtmos	
+	3848401890	Play_PutCameraAway			\Default Work Unit\Player_Audio\Play_PutCameraAway	
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	1534935733	FillMeter			\Default Work Unit\FillMeter	
@@ -35,7 +36,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	612600531	Bells, Animal, Cow Bells, Noisy SND62919 S05	.cache\1D\{1D56FDA0-9FE1-30C3-11CC-0CED79CDA5B8}.wem		\Containers\Default Work Unit\Cow\Bells\Cow Bells\Bells, Animal, Cow Bells, Noisy SND62919 S05		330976
 	726661494	Camera_Shutter	.cache\F6\{F6340204-D2F3-6BAF-4BBB-0B3AEFD2967D}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\Camera_Shutter		58792
 	768976254	Animals, Farm, Cows, Mooing On A Field SND35954 S04 1	.cache\92\{92BFDD8C-74B6-3A79-97CA-339380B70987}.wem		\Containers\Default Work Unit\Cow\Moos\Animals, Farm, Cows, Mooing On A Field SND35954 S04 1		319244
-	799763590	PuttingBackCamera	.cache\43\{436C2F87-28C3-D73B-A4EA-9E97F639121D}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\PuttingBackCamera		88632
+	799763590	PuttingBackCamera	.cache\43\{436C2F87-28C3-D73B-A4EA-9E97F639121D}.wem		\Containers\Default Work Unit\TakePhoto\PuttingBackCamera		88632
 	808035373	Camera_Sparkle	.cache\57\{577E6DE5-E575-79CC-356A-EBADCDAD7BA6}.wem		\Containers\Default Work Unit\TakePhoto\Camera_Sparkle		106784
 	812924666	Camera_Printing3	.cache\98\{989A7BCD-1560-07F8-363C-FD5B1B80CD30}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\Printing\Camera_Printing3		437968
 	904471419	Camera_Printing1	.cache\66\{6686EE7B-0164-0571-F379-8AE09450B52B}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\Printing\Camera_Printing1		437968

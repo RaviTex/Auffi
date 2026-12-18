@@ -162,6 +162,7 @@ MonoBehaviour:
   exponent: 2
   sizeLerpSpeed: 3
   sizeSnapDistance: 0.001
+  photoZoomAmount: 0.1
   minXRotation: 20
   maxXRotation: 70
   peakAction: {fileID: 4151613260467630799, guid: 052faaac586de48259a63d0c4782560b, type: 3}

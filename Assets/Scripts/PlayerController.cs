@@ -91,6 +91,9 @@ public class PlayerController : MonoBehaviour
     private const string CameraOutTimeParameter = "CameraOutTime";
     private const string CameraStowWalkParameter = "CameraStowWalk";
     private const float CameraStowWalkBlendSpeed = 12f;
+    private static readonly int TroughFillState = Animator.StringToHash("Base Layer.FillTrough");
+    private static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
+    private static readonly int HoldState = Animator.StringToHash("Base Layer.Hold");
 
     private Rigidbody _rb;
     private CapsuleCollider _capsule;
@@ -106,7 +109,12 @@ public class PlayerController : MonoBehaviour
     private Animal _highlightedAnimal;
     private Animal _photoTarget;
     private PhotoPhase _photoPhase;
+    private bool _ringShowsPhoto;
     private RigidbodyConstraints _constraintsBeforePhoto;
+    private PutDownPivot _troughPivot;
+    private TroughFillAnimation _troughFill;
+    private float _troughFillElapsed;
+    private RigidbodyConstraints _constraintsBeforeTroughFill;
     private Vector2 _input;
     private Vector3 _forward;
     private Vector3 _right;
@@ -117,6 +125,7 @@ public class PlayerController : MonoBehaviour
     public ItemType CurrentItem => inventory.CurrentItem;
     public bool HasApples => inventory.HasApples;
     public bool IsHoldingItem => inventory.IsHoldingItem;
+    private bool IsFillingTrough => !ReferenceEquals(_troughFill, null);
 
     private void Awake()
     {
@@ -141,14 +150,26 @@ public class PlayerController : MonoBehaviour
         _right = yawRotation * Vector3.right;
     }
 
+    private void OnEnable()
+    {
+        if (photoRing != null)
+            photoRing.ProgressChanged += UpdatePhotoZoom;
+    }
+
     private void OnDisable()
     {
         HideCameraFlash();
+
+        if (IsFillingTrough)
+            EndTroughFill(false);
 
         if (_photoPhase != PhotoPhase.None)
             EndPhotoSequence();
         else if (photoRing != null)
             photoRing.Hide();
+
+        if (photoRing != null)
+            photoRing.ProgressChanged -= UpdatePhotoZoom;
 
         if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
             animator.SetFloat(CameraStowWalkParameter, 0f);
@@ -174,6 +195,14 @@ public class PlayerController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (IsFillingTrough)
+        {
+            if (UIManager.Instance != null && UIManager.Instance.IsBlockingGameplay)
+                HandleUiInput();
+            UpdateTroughFill();
+            return;
+        }
+
         bool uiHandled = HandleUiInput();
         Animal candidate = uiHandled ? null : GetPhotoTarget();
         InputAction interact = interactionAction.action;
@@ -190,19 +219,91 @@ public class PlayerController : MonoBehaviour
                 _focusedInteractable.Interact(this);
         }
 
-        _highlightedAnimal = _photoPhase == PhotoPhase.Stowing ? null : candidate;
+        _highlightedAnimal = _photoPhase == PhotoPhase.Stowing || IsFillingTrough ? null : candidate;
         if (_highlightedAnimal != null)
             _outline?.SetTarget(_highlightedAnimal);
         else
-            _outline?.SetTarget(uiHandled || _photoPhase != PhotoPhase.None ? null : _focusedInteractable);
+            _outline?.SetTarget(uiHandled || _photoPhase != PhotoPhase.None || IsFillingTrough
+                ? null : _focusedInteractable);
 
-        UpdateAnimator();
+        if (!IsFillingTrough)
+            UpdateAnimator();
     }
 
     private bool IsMovementBlocked()
     {
-        return _photoPhase == PhotoPhase.Aiming ||
+        return _photoPhase == PhotoPhase.Aiming || IsFillingTrough ||
                UIManager.Instance != null && UIManager.Instance.IsPlayerMovementBlocked;
+    }
+
+    public bool TryBeginTroughFill(PutDownPivot pivot, TroughFillAnimation fill, GameObject apples)
+    {
+        if (IsFillingTrough || _photoPhase != PhotoPhase.None || IsMovementBlocked() ||
+            animator == null || !animator.isActiveAndEnabled || !animator.HasState(0, TroughFillState) ||
+            !fill.TryBegin(inventory, animator.transform.parent, apples))
+            return false;
+
+        _troughPivot = pivot;
+        _troughFill = fill;
+        _troughFillElapsed = 0f;
+        _constraintsBeforeTroughFill = _rb.constraints;
+        FreezeMovement();
+        _rb.constraints = RigidbodyConstraints.FreezeAll;
+        SetFocusedInteractable(null);
+        _thoughtBubble?.SetHint(PlayerThoughtBubble.Hint.None);
+        _ringShowsPhoto = false;
+        if (cameraController != null)
+            cameraController.SetPhotoZoomProgress(0f);
+        photoRing?.Show(0f, false);
+        animator.SetBool("IsHolding", true);
+        animator.SetBool("IsWalking", false);
+        animator.Play(TroughFillState, 0, 0f);
+        return true;
+    }
+
+    private void UpdateTroughFill()
+    {
+        if (_troughFill == null || !_troughFill.IsPlaying || _troughPivot == null ||
+            !_troughPivot.isActiveAndEnabled || !HasApples || animator == null || !animator.isActiveAndEnabled ||
+            UIManager.Instance != null && UIManager.Instance.IsGameOver)
+        {
+            EndTroughFill(false);
+            return;
+        }
+
+        _troughFillElapsed += Time.deltaTime;
+        _troughFill.Sample(_troughFillElapsed);
+
+        bool complete = _troughFillElapsed >= TroughFillAnimation.Duration;
+        photoRing?.Show(_troughFillElapsed / TroughFillAnimation.Duration, complete);
+        if (complete)
+            EndTroughFill(true);
+    }
+
+    private void EndTroughFill(bool complete)
+    {
+        PutDownPivot pivot = _troughPivot;
+        if (_troughFill != null)
+            _troughFill.End(complete);
+        _troughFill = null;
+        _troughPivot = null;
+        _rb.constraints = _constraintsBeforeTroughFill;
+
+        if (complete)
+        {
+            photoRing?.Drain();
+            pivot.FinishTroughFill(this);
+        }
+        else
+        {
+            photoRing?.Hide();
+        }
+
+        if (animator != null && animator.isActiveAndEnabled)
+        {
+            UpdateAnimator();
+            animator.Play(HasApples ? HoldState : IdleState);
+        }
     }
 
     private Animal GetPhotoTarget()
@@ -225,6 +326,7 @@ public class PlayerController : MonoBehaviour
 
         _photoTarget = animal;
         _photoPhase = PhotoPhase.Aiming;
+        _ringShowsPhoto = true;
         SetFocusedInteractable(null);
         FreezeMovement();
 
@@ -289,6 +391,12 @@ public class PlayerController : MonoBehaviour
         photoRing.Drain();
         if (inventory.CurrentItem == ItemType.Camera)
             inventory.SetItem(ItemType.None);
+    }
+
+    private void UpdatePhotoZoom(float progress)
+    {
+        if (_ringShowsPhoto && cameraController != null)
+            cameraController.SetPhotoZoomProgress(progress);
     }
 
     private void EndPhotoSequence(bool hideRing = true)

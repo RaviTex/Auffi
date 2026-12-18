@@ -269,6 +269,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 596510436256884656, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+      propertyPath: troughFill
+      value: 
+      objectReference: {fileID: 1554869149}
     - target: {fileID: 2291565566878239374, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
       propertyPath: m_Name
       value: Area1_0.2
@@ -344,7 +348,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8356207949412681860, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1554869149}
   m_SourcePrefab: {fileID: 100100000, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
 --- !u!114 &154416928 stripped
 MonoBehaviour:
@@ -2086,6 +2093,29 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7370590110647376320, guid: 2da982ae0ad7bd74b938683c084e12b0, type: 3}
   m_PrefabInstance: {fileID: 1507476968}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1554869145 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8356207949412681860, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+  m_PrefabInstance: {fileID: 154416927}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1554869149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554869145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a9c4785f6a895a6b2d2e6901974943, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TroughFillAnimation
+  troughMesh: {fileID: 1616361957}
+--- !u!4 &1616361957 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8240588239296313551, guid: ad0c867cb2e2b344d9839b6ee6fc5746, type: 3}
+  m_PrefabInstance: {fileID: 154416927}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1766950522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2745,14 +2775,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1816133204}
     - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: timeToMaxPeak
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: timeToPushBack
-      value: 0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
       propertyPath: pushBackStrength
       value: 1.5
       objectReference: {fileID: 0}
@@ -2768,62 +2790,6 @@ PrefabInstance:
       propertyPath: cameraPositionTarget
       value: 
       objectReference: {fileID: 1507476970}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: pushBackCurve.m_Curve.Array.data[0].inSlope
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: pushBackCurve.m_Curve.Array.data[1].inSlope
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[1].time
-      value: 0.34022498
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[2].time
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: pushBackCurve.m_Curve.Array.data[0].outSlope
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[1].value
-      value: 0.7624744
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[2].value
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[0].inSlope
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[1].inSlope
-      value: 1.1740391
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[0].outSlope
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[1].inWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[1].outSlope
-      value: 1.1740391
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380875587700661824, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
-      propertyPath: peakRotationCurve.m_Curve.Array.data[1].outWeight
-      value: 0.33333334
-      objectReference: {fileID: 0}
     - target: {fileID: 7973364747541755187, guid: a85cd030ff62304d3938d00d6bdeb151, type: 3}
       propertyPath: m_LocalPosition.x
       value: 62.77
