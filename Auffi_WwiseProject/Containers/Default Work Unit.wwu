@@ -1128,6 +1128,28 @@
 								<ActiveSource Name="Grass Loop Short by Yuval Id-189640 S00" ID="{61DC5FB8-D27A-495D-9954-FE86A1E01D38}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<Sound Name="Pick_Up_Sound" ID="{05B37BD6-B4F7-4AE6-A325-846EE0D4BA91}" ShortID="266767795">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{E2B4324E-ECAA-465D-8BB3-B7C047AC114C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="User Interface, Alert, Notification, Positive, Chirpy, Short, Fast, Plucky 11 SND129714" ID="{8CBD305B-1E3B-4111-81AF-8400A5E0070E}">
+									<Language>SFX</Language>
+									<AudioFile>User Interface, Alert, Notification, Positive, Chirpy, Short, Fast, Plucky 11 SND129714.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="819211835"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="User Interface, Alert, Notification, Positive, Chirpy, Short, Fast, Plucky 11 SND129714" ID="{8CBD305B-1E3B-4111-81AF-8400A5E0070E}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Ui" ID="{5CD73023-4A07-4DE8-BD22-011A2154D8DB}" ShortID="472473473">

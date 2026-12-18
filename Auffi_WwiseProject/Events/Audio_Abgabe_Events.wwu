@@ -9,10 +9,10 @@
 			<ChildrenList>
 				<Event Name="Play_Pickup" ID="{ADDD1C9F-57FA-48EC-A72F-F75E83614142}">
 					<ChildrenList>
-						<Action Name="" ID="{A3E658DF-0761-4B8F-BAC6-9F5FD53ABE21}" ShortID="1061236022">
+						<Action Name="" ID="{527580B1-B5F1-49F4-AF3B-3044B7E6434D}" ShortID="806667179">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Interact" ID="{CFBF5F2D-7BB5-45EE-9D4F-ADFA30934D37}" WorkUnitID="{64937AD9-8438-4B57-AC94-2E1ED9E22A2B}"/>
+									<ObjectRef Name="Pick_Up_Sound" ID="{05B37BD6-B4F7-4AE6-A325-846EE0D4BA91}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
