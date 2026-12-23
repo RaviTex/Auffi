@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: 2ndTreeLeaves_Wind 1
+  m_Name: AppleTreeLeaves_Wind
   m_Shader: {fileID: 4800000, guid: 87626401096347d90810d6185d43e82c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -26,7 +26,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: a6ca205c48187e6459440344576397f3, type: 3}
+        m_Texture: {fileID: 2800000, guid: d5ddceb74a46efa4d87e2fec9fa8eecc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -114,17 +114,21 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _WindAmount: 1.2
-    - _WindEnd: 0.95
-    - _WindStart: 0.62
+    - _WindAmount: 0.5
+    - _WindAttachmentStrength: -1
+    - _WindEnd: 0.62
+    - _WindRigid: 0
+    - _WindStart: 0.48
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.7151588, g: 1, b: 0.5424528, a: 1}
+    - _BaseColor: {r: 0.9198113, g: 0.7186703, b: 0.34709862, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _WindHeightOS: {r: 0, g: 0, b: 0, a: 0}
+    - _WindOriginOS: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &2187721475721446196
