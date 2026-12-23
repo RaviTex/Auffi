@@ -103,6 +103,17 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_PosFeedback" ID="{FA8A9D0F-E5FE-4073-9271-CF1D978B14C8}">
+							<ChildrenList>
+								<Action Name="" ID="{5EBC5313-C3C9-4ACA-914D-979A62036144}" ShortID="952951524">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Pos_Feedback" ID="{547A817A-1FB6-4A20-BCE9-7A44B664A641}" WorkUnitID="{1FD809F3-69C8-46E2-A870-B4244B40BF3B}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Atmosphere_Audio" ID="{76F796A8-7D37-43B2-A602-A7649DB0D6C0}" ShortID="700932037">

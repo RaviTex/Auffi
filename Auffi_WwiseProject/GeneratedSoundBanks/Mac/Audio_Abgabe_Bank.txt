@@ -1,6 +1,6 @@
 Event	ID	Name			Wwise Object Path	Notes
 	952778856	Play_WindBackground			\Audio_Abgabe_Events\Play_WindBackground	
-	2928908110	Play_PositiveFeedback			\Audio_Abgabe_Events\Play_PositiveFeedback	
+	3752821733	Play_PutDown			\Audio_Abgabe_Events\Play_PutDown	
 	3788303255	Play_GateOpen			\Audio_Abgabe_Events\Play_GateOpen	
 	3860455926	Play_Pickup			\Audio_Abgabe_Events\Play_Pickup	
 
@@ -10,7 +10,6 @@ Modulator LFO	ID	Name			Wwise Object Path	Notes
 
 Modulator Time	ID	Name			Wwise Object Path	Notes
 	419876934	Modulator Time (Custom)				
-	641984935	Modulator Time (Custom)				
 
 Effect plug-ins	ID	Name	Type				Notes
 	110653743	Flanger (Custom)	Wwise Flanger			
@@ -19,10 +18,10 @@ Effect plug-ins	ID	Name	Type				Notes
 
 Source plug-ins	ID	Name	Type		Wwise Object Path	Notes
 	280492216	Synth One	Wwise Synth One		\Containers\EllieWorkUnit\Wind\WindLight_01\Synth One	
-	307602336	Synth One	Wwise Synth One		\Containers\Jezz\PositiveFeedback\Synth One	
 	340333484	Synth One	Wwise Synth One		\Containers\EllieWorkUnit\Wind\WindLight\Synth One	
 	727081375	Tone Generator	Wwise Tone Generator		\Containers\Platzer\Gate\Tone Generator	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	495775155	Put_ItemBack	.cache\79\{79B7DE94-4303-AC06-318F-0CF2AB5546B5}.wem		\Containers\Default Work Unit\Player\Put_ItemBack		33844
 	819211835	Pick_Up_Sound	.cache\30\{304DC3F6-7B38-3DA2-1434-D85B28C33956}.wem		\Containers\Default Work Unit\Player\Pick_Up_Sound		62884
 

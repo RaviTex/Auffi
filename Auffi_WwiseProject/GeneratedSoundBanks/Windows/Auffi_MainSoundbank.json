@@ -11,7 +11,7 @@
     "GUID": "{F8CE760F-79D5-4B65-85AE-800D278E54CB}",
     "Color": "13",
     "Language": "SFX",
-    "Hash": "{36575A97-DF55-4287-B958-0EDF75ED334A}",
+    "Hash": "{7CED4B1D-4EE0-F787-67DE-24F68B360520}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Auffi_MainSoundbank",
     "ShortName": "Auffi_MainSoundbank",
     "Path": "Auffi_MainSoundbank.bnk",
@@ -79,6 +79,14 @@
       "Location": "Memory",
       "ShortName": "Camera_Printing2.wav",
       "CachePath": "A7/{A7C9033F-F066-472E-1B62-3C6ADC490BD0}.wem"
+     },
+     {
+      "Id": "555223827",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Soundly Audio\\Musical, Chime, Twinkle, Wood, Positive, Short 03 SND5571.wav",
+      "CachePath": "53/{5332E918-D7ED-3CD1-325A-078CCBC20158}.wem"
      },
      {
       "Id": "579751899",
@@ -347,6 +355,21 @@
       ]
      },
      {
+      "Id": "3817570113",
+      "Name": "Play_PosFeedback",
+      "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Play_PosFeedback",
+      "GUID": "{FA8A9D0F-E5FE-4073-9271-CF1D978B14C8}",
+      "Color": "3",
+      "DurationType": "OneShot",
+      "DurationMin": "1.4846667",
+      "DurationMax": "1.4846667",
+      "MediaRefs": [
+       {
+        "Id": "555223827"
+       }
+      ]
+     },
+     {
       "Id": "3848401890",
       "Name": "Play_PutCameraAway",
       "ObjectPath": "\\Events\\Default Work Unit\\Player_Audio\\Play_PutCameraAway",
@@ -430,6 +453,6 @@
     ]
    }
   ],
-  "FileHash": "{20A0FA54-A6CF-28F2-71BD-2326A7F236B2}"
+  "FileHash": "{AFECF39F-CC4B-61D4-F17E-2B54B82BE81C}"
  }
 }

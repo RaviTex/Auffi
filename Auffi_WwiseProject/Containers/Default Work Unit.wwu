@@ -315,7 +315,7 @@
 							<PropertyList>
 								<Property Name="Volume" Type="Real64">
 									<ValueList>
-										<Value>-7</Value>
+										<Value>-15</Value>
 									</ValueList>
 								</Property>
 							</PropertyList>
@@ -402,13 +402,13 @@
 														<PointList>
 															<Point>
 																<XPos>0</XPos>
-																<YPos>-690</YPos>
+																<YPos>602</YPos>
 																<Flags>5</Flags>
-																<SegmentShape>Exp1</SegmentShape>
+																<SegmentShape>Exp2</SegmentShape>
 															</Point>
 															<Point>
 																<XPos>1</XPos>
-																<YPos>1895</YPos>
+																<YPos>4194</YPos>
 																<Flags>37</Flags>
 															</Point>
 														</PointList>
@@ -1148,6 +1148,87 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="User Interface, Alert, Notification, Positive, Chirpy, Short, Fast, Plucky 11 SND129714" ID="{8CBD305B-1E3B-4111-81AF-8400A5E0070E}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Put_ItemBack" ID="{95738974-90AB-41FF-AAC2-44BA8A1A12F4}" ShortID="625298097">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{E2B4324E-ECAA-465D-8BB3-B7C047AC114C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Put_ItemBack" ID="{6E1E9FF4-9443-4CFA-8699-E5D21A7E4916}">
+									<Language>SFX</Language>
+									<AudioFile>Put_ItemBack.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="495775155"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Put_ItemBack" ID="{6E1E9FF4-9443-4CFA-8699-E5D21A7E4916}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Positive_FeedbackSound" ID="{36837342-08EE-45D6-81D1-D384A266BB18}" ShortID="499880089">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{C2EFBBC8-448E-4E0C-BA9C-56454614BC5E}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="50"/>
+													<Property Name="Min" Type="Real64" Value="-50"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{E2B4324E-ECAA-465D-8BB3-B7C047AC114C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="User Interface, Alert, Notification, Positive, Chirpy, Short, Fast, Plucky 17 SND129708" ID="{A610CFC1-2C9C-4920-84B3-EB2AD3D38F6C}">
+									<Language>SFX</Language>
+									<AudioFile>User Interface, Alert, Notification, Positive, Chirpy, Short, Fast, Plucky 17 SND129708.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="243836682"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="User Interface, Alert, Notification, Positive, Chirpy, Short, Fast, Plucky 17 SND129708" ID="{A610CFC1-2C9C-4920-84B3-EB2AD3D38F6C}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Pos_Feedback" ID="{547A817A-1FB6-4A20-BCE9-7A44B664A641}" ShortID="775394259">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{DFEC2F4D-175F-4255-B24F-1FD7CAAAA6BE}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{E2B4324E-ECAA-465D-8BB3-B7C047AC114C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Musical, Chime, Twinkle, Wood, Positive, Short 03 SND5571" ID="{D41D3AED-88C7-4B19-A84B-29B63731C559}">
+									<Language>SFX</Language>
+									<AudioFile>Soundly Audio\Musical, Chime, Twinkle, Wood, Positive, Short 03 SND5571.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="555223827"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Musical, Chime, Twinkle, Wood, Positive, Short 03 SND5571" ID="{D41D3AED-88C7-4B19-A84B-29B63731C559}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>

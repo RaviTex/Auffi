@@ -11,6 +11,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	2312064978	Play_WalkingLoop_Meadows			\Default Work Unit\Player_Audio\Play_WalkingLoop_Meadows	
 	3666405554	Play_MeadowsAtmos			\Default Work Unit\Atmosphere_Audio\Play_MeadowsAtmos	
 	3774287820	Stop_MeadowsAtmos			\Default Work Unit\Atmosphere_Audio\Stop_MeadowsAtmos	
+	3817570113	Play_PosFeedback			\Default Work Unit\Player_Audio\Play_PosFeedback	
 	3848401890	Play_PutCameraAway			\Default Work Unit\Player_Audio\Play_PutCameraAway	
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
@@ -32,6 +33,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	376936524	Games, Video, Retro, Simple Alert, Short, Chirpy, Happy, Positive SND129885 S00	.cache\ED\{EDC6B8F1-1D1D-BF29-3616-5A6BF8B60411}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\Games, Video, Retro, Simple Alert, Short, Chirpy, Happy, Positive SND129885 S00		92112
 	481724821	Bells, Animal, Cow Bells SND62918 S01	.cache\48\{48058060-0E83-7418-8C9E-A0C50B313A35}.wem		\Containers\Default Work Unit\Cow\Bells\Cow Bells\Bells, Animal, Cow Bells SND62918 S01		213908
 	542290487	Camera_Printing2	.cache\A7\{A7C9033F-F066-472E-1B62-3C6ADC490BD0}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\Printing\Camera_Printing2		437968
+	555223827	Pos_Feedback	.cache\53\{5332E918-D7ED-3CD1-325A-078CCBC20158}.wem		\Containers\Default Work Unit\Player\Pos_Feedback		285152
 	579751899	Camera_Click	.cache\7A\{7AFF1604-CC5F-53A2-55BC-80BF23A1F9C6}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\Camera_Click		8964
 	612600531	Bells, Animal, Cow Bells, Noisy SND62919 S05	.cache\1D\{1D56FDA0-9FE1-30C3-11CC-0CED79CDA5B8}.wem		\Containers\Default Work Unit\Cow\Bells\Cow Bells\Bells, Animal, Cow Bells, Noisy SND62919 S05		330976
 	726661494	Camera_Shutter	.cache\F6\{F6340204-D2F3-6BAF-4BBB-0B3AEFD2967D}.wem		\Containers\Default Work Unit\TakePhoto\Shutter\Camera_Shutter		58792

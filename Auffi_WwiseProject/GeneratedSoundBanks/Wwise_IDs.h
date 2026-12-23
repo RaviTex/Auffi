@@ -26,8 +26,9 @@ namespace AK
         static const AkUniqueID PLAY_PHOTOGLUED = 3832254843U;
         static const AkUniqueID PLAY_PHOTOINDICATOR = 672536345U;
         static const AkUniqueID PLAY_PICKUP = 3860455926U;
-        static const AkUniqueID PLAY_POSITIVEFEEDBACK = 2928908110U;
+        static const AkUniqueID PLAY_POSFEEDBACK = 3817570113U;
         static const AkUniqueID PLAY_PUTCAMERAAWAY = 3848401890U;
+        static const AkUniqueID PLAY_PUTDOWN = 3752821733U;
         static const AkUniqueID PLAY_WALKINGLOOP_MEADOWS = 2312064978U;
         static const AkUniqueID PLAY_WINDBACKGROUND = 952778856U;
         static const AkUniqueID STOP_COWBELLS = 400483453U;

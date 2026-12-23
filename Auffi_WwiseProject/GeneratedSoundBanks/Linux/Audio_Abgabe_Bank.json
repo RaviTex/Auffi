@@ -11,11 +11,19 @@
     "GUID": "{561F0213-F399-4EC7-8A8E-8250945837F2}",
     "Color": "23",
     "Language": "SFX",
-    "Hash": "{652E449F-8191-39F7-F5EF-03187D1C4785}",
+    "Hash": "{98E2256B-5C03-8356-9DD2-23941B5538D6}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Audio_Abgabe_Bank",
     "ShortName": "Audio_Abgabe_Bank",
     "Path": "Audio_Abgabe_Bank.bnk",
     "Media": [
+     {
+      "Id": "495775155",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Put_ItemBack.wav",
+      "CachePath": "79/{79B7DE94-4303-AC06-318F-0CF2AB5546B5}.wem"
+     },
      {
       "Id": "819211835",
       "Language": "SFX",
@@ -40,15 +48,6 @@
        "Name": "Synth One",
        "ObjectPath": "\\Containers\\EllieWorkUnit\\Wind\\WindLight_01\\Synth One",
        "GUID": "{AAC7B7C1-9090-4B8F-ACED-3E332959ED67}",
-       "Color": "23",
-       "LibName": "Wwise Synth One",
-       "LibId": "9699330"
-      },
-      {
-       "Id": "307602336",
-       "Name": "Synth One",
-       "ObjectPath": "\\Containers\\Jezz\\PositiveFeedback\\Synth One",
-       "GUID": "{D814FF39-DA3F-4950-9003-0A98BC5BF265}",
        "Color": "23",
        "LibName": "Wwise Synth One",
        "LibId": "9699330"
@@ -132,19 +131,19 @@
       ]
      },
      {
-      "Id": "2928908110",
-      "Name": "Play_PositiveFeedback",
-      "ObjectPath": "\\Events\\Audio_Abgabe_Events\\Play_PositiveFeedback",
-      "GUID": "{4338B9CD-183E-4592-839F-1B5A40D60EB0}",
+      "Id": "3752821733",
+      "Name": "Play_PutDown",
+      "ObjectPath": "\\Events\\Audio_Abgabe_Events\\Play_PutDown",
+      "GUID": "{27496793-9DEA-453A-9D60-3869BBFA3016}",
       "Color": "23",
-      "DurationType": "Unknown",
-      "PluginRefs": {
-       "Custom": [
-        {
-         "Id": "307602336"
-        }
-       ]
-      }
+      "DurationType": "OneShot",
+      "DurationMin": "0.17577083",
+      "DurationMax": "0.17577083",
+      "MediaRefs": [
+       {
+        "Id": "495775155"
+       }
+      ]
      },
      {
       "Id": "952778856",
@@ -167,6 +166,6 @@
     ]
    }
   ],
-  "FileHash": "{EEBA8AA5-0D5C-C588-6EE2-4BCC5C2A5156}"
+  "FileHash": "{5224889B-E296-91AA-00CE-163716D281D6}"
  }
 }
