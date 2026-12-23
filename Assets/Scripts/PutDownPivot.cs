@@ -11,7 +11,7 @@ public class ItemPutDownEvent : UnityEvent<ItemType>
 
 public class PutDownPivot : Interactable
 {
-    [Tooltip("Items this pivot accepts. Only placeable items (apples) can be put down.")]
+    [Tooltip("Items this pivot accepts.")]
     [SerializeField] private List<ItemType> acceptedItems = new List<ItemType>();
     [Tooltip("Item already sitting on this pivot when the scene starts. Use None for an empty pivot.")]
     [SerializeField] private ItemType startingItem = ItemType.None;

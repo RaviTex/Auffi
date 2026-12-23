@@ -151,7 +151,7 @@ MonoBehaviour:
   player: {fileID: 0}
   pitch: 13
   baseYaw: -60
-  distance: 45
+  distance: 80
   pitchLerpSpeed: 6
   moveLerpSpeed: 2
   moveSnapDistance: 0.001

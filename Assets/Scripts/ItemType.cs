@@ -3,25 +3,24 @@ public enum ItemType
     None,
     Camera,
     Apples,
-    Key
+    Key,
+    BoltWrench
 }
 
 public static class ItemTypeRules
 {
-    // Camera and bucket are indicator states only; apples and the key are real objects.
     public static bool CanPutDown(this ItemType item)
     {
-        return item == ItemType.Apples || item == ItemType.Key;
+        return item.CanPickUp();
     }
 
     public static bool CanPickUp(this ItemType item)
     {
-        return item == ItemType.Apples || item == ItemType.Key;
+        return item == ItemType.Apples || item == ItemType.Key || item == ItemType.BoltWrench;
     }
 
-    // The key is a quest item, so pick-up interactions use the special item sound.
     public static bool IsSpecial(this ItemType item)
     {
-        return item == ItemType.Key;
+        return item == ItemType.Key || item == ItemType.BoltWrench;
     }
 }

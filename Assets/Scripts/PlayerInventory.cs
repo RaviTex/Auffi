@@ -12,17 +12,19 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private GameObject applesSlotVisual;
     [Tooltip("Shown while the player carries the gate key.")]
     [SerializeField] private GameObject keySlotVisual;
+    [SerializeField] private GameObject boltWrenchSlotVisual;
     [Tooltip("Parent of the item during holding animation")]
     [SerializeField] private Transform itemHoldingPivot;
 
     public ItemType CurrentItem { get; private set; } = ItemType.None;
     public bool HasApples => CurrentItem == ItemType.Apples;
     public bool IsHolding => CurrentItem != ItemType.None;
-    public bool IsHoldingItem => CurrentItem == ItemType.Apples || CurrentItem == ItemType.Key;
+    public bool IsHoldingItem => CurrentItem.CanPickUp();
 
     private Vector3 _cameraRestPosition;
     private Vector3 _applesRestPosition;
     private Vector3 _keyRestPosition;
+    private Vector3 _boltWrenchRestPosition;
     private float _pivotRestHeight;
     private bool _hasHoldingPivot;
     private bool _isPouringApples;
@@ -32,6 +34,7 @@ public class PlayerInventory : MonoBehaviour
         _cameraRestPosition = GetRestPosition(cameraSlotVisual);
         _applesRestPosition = GetRestPosition(applesSlotVisual);
         _keyRestPosition = GetRestPosition(keySlotVisual);
+        _boltWrenchRestPosition = GetRestPosition(boltWrenchSlotVisual);
         _hasHoldingPivot = itemHoldingPivot != null;
 
         if (_hasHoldingPivot)
@@ -51,6 +54,7 @@ public class PlayerInventory : MonoBehaviour
         if (!_isPouringApples)
             SetHoldingOffset(applesSlotVisual, _applesRestPosition, verticalOffset);
         SetHoldingOffset(keySlotVisual, _keyRestPosition, verticalOffset);
+        SetHoldingOffset(boltWrenchSlotVisual, _boltWrenchRestPosition, verticalOffset);
     }
 
     public void SetItem(ItemType item)
@@ -81,6 +85,7 @@ public class PlayerInventory : MonoBehaviour
         SetSlotVisual(cameraSlotVisual, false);
         SetSlotVisual(applesSlotVisual, CurrentItem == ItemType.Apples);
         SetSlotVisual(keySlotVisual, CurrentItem == ItemType.Key);
+        SetSlotVisual(boltWrenchSlotVisual, CurrentItem == ItemType.BoltWrench);
     }
 
     private static void SetSlotVisual(GameObject visual, bool active)
